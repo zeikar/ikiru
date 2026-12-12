@@ -81,7 +81,22 @@ pnpm install
 pnpm dev
 ```
 
-Open `http://127.0.0.1:3002`, wait for the stage to load, and press **Start**.
+Or start everything at once, the local voice and the game below included:
+
+```bash
+pnpm onair
+```
+
+It starts `pnpm tts`, `pnpm game` and `pnpm dev`, prefixes their logs, and once
+all three answer opens the page in a Chrome window of its own (a separate
+profile in `.onair/`, so your other Chrome windows are untouched; without
+Chrome it prints the address). Quitting that Chrome (Cmd-Q; on macOS closing
+its window leaves it running) or Ctrl-C stops all three, and so does any one of
+them exiting. It refuses to start while one of the ports is taken. Press
+**Start** in that window.
+
+Without `onair`, open `http://127.0.0.1:3002`, wait for the stage to load, and
+press **Start**.
 The Start click is also the user gesture the browser needs before it allows
 speech.
 

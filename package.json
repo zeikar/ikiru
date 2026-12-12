@@ -9,10 +9,11 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "game": "node --env-file-if-exists=.env.local --experimental-strip-types src/game/main.ts",
-    "tts": "uvx --python 3.12 --from 'mlx-audio[server]==0.6.9' mlx_audio.server --host 127.0.0.1 --port 8000 --allowed-origins http://127.0.0.1:3002 --log-dir /tmp/ikiru-tts",
     "test": "vitest run",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "tts": "uvx --python 3.12 --from 'mlx-audio[server]==0.6.9' mlx_audio.server --host 127.0.0.1 --port 8000 --allowed-origins http://127.0.0.1:3002 --log-dir /tmp/ikiru-tts",
+    "onair": "node scripts/onair.mjs"
   },
   "dependencies": {
     "@charivo/avatar": "^0.7.2",
