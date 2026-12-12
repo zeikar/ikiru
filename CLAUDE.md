@@ -1,6 +1,7 @@
 # AGENTS
 
-Read [README.md](./README.md) first: it records how the show works and why.
+Read [README.md](./README.md) first. [docs/](./docs) records how the show works
+and why; read the file for the part you are changing.
 
 ## Core rules
 
@@ -12,7 +13,8 @@ Read [README.md](./README.md) first: it records how the show works and why.
   is gitignored.
 - Run real shows (paid LLM/TTS) only when asked. Tests use virtual time and a
   seeded PRNG; live tests are off unless `RUN_VTUBER_LIVE=1`.
-- Keep the README in step with behavior.
+- Keep the README and `docs/` in step with behavior. The README stays short: what
+  it is and how to run it. Details go in `docs/`.
 
 ## Validation
 

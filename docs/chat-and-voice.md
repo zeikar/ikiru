@@ -1,0 +1,102 @@
+# Chat and voice
+
+The two server routes, the voices behind them, and what a show costs the key.
+
+## The chat route
+
+`POST /api/chat` picks its provider from `VTUBER_LLM_PROVIDER`: unset or
+`gemini` uses `@charivo/server/gemini`, `openai` uses `@charivo/server/openai`,
+anything else fails the request. The model is pinned for each provider in
+`src/app/api/demo-limits.ts` (`gemini-3.5-flash-lite`, `gpt-5.6-terra`). The
+OpenAI model accepts `temperature` only with reasoning off, and Charivo's
+OpenAI provider always sends one, so the route passes `reasoningEffort:
+"none"`. The route also sets `OPENAI_LOG=off` before it builds the OpenAI
+client, so the SDK cannot print a provider error body. The browser reaches it
+through the remote LLM client (the hook passes `apiEndpoint: "/api/chat"`). It
+serves two callers: the talker, and the avatar classifier that picks an
+expression and motion for each line. Neither sends tools. Its
+limits are about the shape of a request, not its rate:
+
+- a request carries at most 57 messages. The app pins `maxHistoryTurns` to 20
+  (40 messages), and the route's cap is derived from the same constant plus
+  the input sent on top of that window and headroom for tool messages, so a
+  long show does not outgrow the route (Charivo's default of 40 turns would)
+- per-message, total-size, tool-count, and tool-argument size caps bound what one
+  request can make you pay for
+- the model is chosen by the route, never by the request
+- a reply is cut to 1,190 characters (at a sentence or word end), so a full
+  history of replies still fits the request limits; the arithmetic is in
+  `demo-limits.ts`
+- a request must be `application/json` (else 415), and a browser request must
+  come from `http://127.0.0.1:3002` or `http://localhost:3002` (else 403)
+- there is no authentication, no rate limiting, and no request counting
+- on a provider error the route logs a fixed message and the numeric upstream
+  status only, never the error's text
+
+## The voice
+
+Speech costs nothing and has no quota, on either path.
+
+### The local voice
+
+The local voice is Qwen3-TTS on your machine, through `POST /api/tts` and
+`@charivo/tts/remote` streaming. The route calls `@charivo/server/mlx-audio`,
+which picks the model and the voice (Serena) and caps the audio by the text's
+length, because the model does not always stop: an empty text ran for 41 s. It
+applies the same origin and content-type rules as `/api/chat` and refuses an
+empty or over-long text. The speaking style is Haru's `voice.instructions` in
+`src/app/lib/character.ts`, or the one that goes with the line's face (excited
+or sad, `src/app/lib/line-reaction.ts`). Web Speech takes no style. Lip
+sync follows the real audio. The page picks its player once, as it loads, and does not switch during a show: if
+the server dies, the lines after that fail.
+
+As the page loads it has the server speak a short line, and uses Web Speech for
+that page load if none comes back within 25 s. Loading the model first took 5 to
+13 s, and Start waits for it. The server is unauthenticated, and
+`--allowed-origins` only limits reading its answers: a page in your browser can
+still make it load another model (`POST /v1/models` takes a query parameter).
+
+Measured 2026-12-03 on an M4 with 24 GB, with the model already loaded: in a
+3.5-minute show of 14 lines, the first audio came a
+median 0.55 s after the request (worst 0.71 s), and each line was generated in
+0.60 to 0.74 of its own length. With a video render using the GPU at the same
+time, generation took 1.2 to 2.2 times the length, so speech would stutter.
+Nobody has judged the sound in a show; the voice was picked from samples.
+
+### Web Speech
+
+Web Speech (`@charivo/tts/web`) is the fallback. Voice quality and the
+available voices depend on the browser and OS, and the app does not pick
+one: the browser's default voice speaks. Lip sync is simulated from the text,
+because Web Speech gives no audio to analyze. The Web Speech player gives each
+utterance a deadline (10 s plus 300 ms per character at the default rate); if
+the browser never reports the end of an utterance, the player cancels the speech
+and the line fails, so the next one can start.
+
+Gemini TTS was tried first: the key's free tier allowed 10 requests per day
+(2026-11-22), and a ten-minute show needs dozens of lines.
+
+## Pacing and quotas
+
+The Director's pacing, set in `src/app/lib/show-plan.ts`:
+
+- `idleAfterMs` (8,000 ms, the Director's default): how long the Director
+  waits, with nothing to say, before it asks for an idle line. It outlasts
+  High-Low's silent cards, about 2.2 s apart, so idle talk does not fill them;
+  the cost is a pause of about 8 s in a talk segment with chat quiet
+- `minLineIntervalMs` (9,000 ms): the least time between the starts of two lines
+- `failedLineBackoffMs` (14,000 ms): the least time from a failed line's start to
+  the next line
+
+These shape the show. They are **not request limits**. A line makes two browser
+requests to `/api/chat`: one from the talker and one from the avatar classifier
+(a line about a game event skips the classifier and makes one).
+Both count against the same key. On Gemini the model's stated quota on the demo
+key is 15 requests per minute; the most browser requests to `/api/chat` seen in any 60 s
+window was 12, on 2026-11-23, with an earlier build's pacing. That is observed browser traffic, not proof that the limit holds: retries on the
+provider side are invisible to the browser. The OpenAI path's rate limits have
+not been measured.
+
+A failed line (a provider 429 or 503, which the chat route returns as a 500, a
+client timeout, or speech that fails or stalls) is logged, counted, and skipped.
+It is not retried, and the show continues on schedule.

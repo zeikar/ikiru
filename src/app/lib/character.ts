@@ -22,7 +22,7 @@ export const HARU_CHARACTER: Character = {
 // by feel, so she tolerates a small risk, pauses before a guess, flags what she
 // has proven, and opens in the middle where cascades are likely. She reads one
 // number at a time and often misses a safe cell, so she guesses on most
-// intermediate boards; the README's Game Brain section has the measured rates
+// intermediate boards; docs/game.md has the measured rates
 // per skill. The digest is for the LLM player's prompt and says the same.
 export const HARU_PLAY_STYLE: PlayStyle = {
   digest:
@@ -37,7 +37,7 @@ export const HARU_PLAY_STYLE: PlayStyle = {
 // How Haru plays a High-Low deck: the show sends it with each start. A call
 // counts as close when the two sides' chances are within ten points of each
 // other, and from 300 points an unsure call puts a big pot at stake, which she
-// banks; the README's Game Brain section has the measured rates. She talks
+// banks; docs/game.md has the measured rates. She talks
 // about every third routine card, so the cards between turn in silence; the
 // decisive moments and every bust always get a line. The digest is for the
 // LLM player's prompt and says the same about how she plays.

@@ -300,7 +300,7 @@ describe("Haru's style on seeds 1 to 1,000", () => {
     return { ...tally, banked: deck.view().banked };
   }
 
-  it("plays each deck to the figures the README quotes", async () => {
+  it("plays each deck to the figures docs/game.md quotes", async () => {
     const decks: Awaited<ReturnType<typeof playDeck>>[] = [];
     for (let seed = 1; seed <= DECKS; seed++) decks.push(await playDeck(seed));
     const mean = (pick: (d: (typeof decks)[number]) => number) =>
