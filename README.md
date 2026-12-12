@@ -1,8 +1,8 @@
 # ikiru
 
-An autonomous AI VTuber. Ikumi opens a ten-minute stream, talks through topics,
-answers chat, plays Minesweeper or High-Low, fills the quiet moments, and says
-goodbye, with nobody at the controls.
+An AI VTuber that runs her own stream. Ikumi opens a ten-minute show, talks
+through topics or plays Minesweeper or High-Low, answers chat, fills the quiet
+moments, and says goodbye, with nobody at the controls. She speaks English.
 
 ![The broadcast view mid-show: Ikumi's Minesweeper board on the left, the mock chat with a highlighted super chat at the top right, Ikumi at the bottom right, and her spoken line as a subtitle](./docs/broadcast-game.webp)
 
@@ -17,7 +17,15 @@ and the viewers are a mock: a text box plus a few scripted ones.
 
 ## Run it
 
-You need Node 22.13 or later, pnpm, and one LLM key in `.env.local`:
+You need Node 22.13 or later and pnpm:
+
+```bash
+git clone https://github.com/zeikar/ikiru.git
+cd ikiru
+pnpm install
+```
+
+Put one LLM key in `.env.local`:
 
 ```bash
 # Gemini (the default)
@@ -28,10 +36,9 @@ OPENAI_API_KEY=your_openai_api_key_here
 VTUBER_LLM_PROVIDER=openai
 ```
 
-Then:
+Then start everything:
 
 ```bash
-pnpm install
 pnpm onair
 ```
 
@@ -42,8 +49,8 @@ prints the address if there is no Chrome).
 
 1. The first time, opening the page starts a 3.1 GB voice download, and the
    browser's own voice stands in. Reload once it is done.
-2. To have her play, turn on **Live game** in the Director panel and pick the
-   game. Without it she only talks, with a few scripted game events.
+2. To have her play instead of talking through topics, turn on **Live game** in
+   the Director panel and pick the game.
 3. Press **Start**.
 
 Ctrl-C, or quitting that Chrome (Cmd-Q; closing its window is not enough on
@@ -141,3 +148,7 @@ Ikumi's model is Twin, drawn and rigged with
 Charivo's `examples/web/public/iki/hero.iki`; refresh it from there or from Iki.
 
 `public/broadcast/room.jpg` was generated with OpenAI's image model.
+
+## License
+
+[MIT](./LICENSE)
