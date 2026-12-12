@@ -27,6 +27,32 @@ export const CHARACTER: Character = {
   },
 };
 
+// ---- What she talks about --------------------------------------------------
+
+// Each title is shown to viewers; each cue is a private direction she acts on.
+// The show gives the topics nine minutes between them (src/app/lib/show-plan.ts),
+// so a handful is enough.
+// A show on a live game opens the same way and plays instead of the topics.
+export const OPENING = {
+  title: "Hello, everyone",
+  cue: "The stream is starting. Greet the viewers warmly, introduce yourself, and tell them it is a cozy chat stream today.",
+};
+
+export const TOPICS = [
+  {
+    title: "Favorite foods",
+    cue: "Move on to food. Talk about a dish you love and what makes it a comfort food for you.",
+  },
+  {
+    title: "A recent trip",
+    cue: "Change the topic to a short trip you took recently. Share one place you visited and one small moment you remember.",
+  },
+  {
+    title: "Cozy games",
+    cue: "Switch over to cozy games. Talk about a relaxing game you have been playing and why it helps you unwind.",
+  },
+];
+
 // ---- How she sounds --------------------------------------------------------
 
 // The local voice (`pnpm tts`) and the language it speaks, by the names

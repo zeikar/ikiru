@@ -7,6 +7,7 @@ import {
   MODEL_PATH,
   PLAY_STYLE,
   ROOM_IMAGE,
+  TOPICS,
   VOICE_STYLES,
 } from "./character";
 import {
@@ -27,6 +28,10 @@ const FACES = Object.values(AFFECT_MAP).flat();
 describe("the character", () => {
   it("has a name", () => {
     expect(CHARACTER.name.trim()).not.toBe("");
+  });
+
+  it("has something to talk about", () => {
+    expect(TOPICS.length).toBeGreaterThan(0);
   });
 
   it("names only faces and motions its model has", () => {

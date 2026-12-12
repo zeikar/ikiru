@@ -1,9 +1,10 @@
 import { CHARACTER } from "../../character";
 import type { ScriptEntry } from "./scripted-source";
 
-// Spaced well past the 7 s line interval and the 10 s viewer cooldown, and
-// clear of the segment starts at 1, 4 and 7 minutes, so each message gets its
-// own turn instead of piling up behind a cue.
+// Spaced well past the 9 s line interval and the 10 s viewer cooldown, and, with
+// the bundled character's three topics, clear of the segment starts at 1, 4 and
+// 7 minutes, so each message gets its own turn instead of piling up behind a cue.
+// The questions go with those topics too.
 export const FAKE_VIEWER_SCRIPT: readonly ScriptEntry[] = [
   {
     atMs: 15_000,

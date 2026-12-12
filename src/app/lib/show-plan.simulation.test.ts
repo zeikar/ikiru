@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { TOPICS } from "../../character";
 import {
   createDirector,
   createPushSource,
@@ -125,13 +126,9 @@ function expectSegmentsInOrder(log: DirectorLogEntry[], port: FakePort): void {
   const reached = log.flatMap((entry) =>
     entry.kind === "segment" ? [[entry.index, entry.segment.kind]] : [],
   );
-  expect(reached).toEqual([
-    [0, "opening"],
-    [1, "topic"],
-    [2, "topic"],
-    [3, "topic"],
-    [4, "ending"],
-  ]);
+  expect(reached).toEqual(
+    DEFAULT_SHOW_PLAN.segments.map((segment, index) => [index, segment.kind]),
+  );
   const cuesSpoken = log.flatMap((entry) =>
     entry.kind === "line-start" && entry.line.source === "segment"
       ? [entry.line.input]
@@ -178,9 +175,7 @@ describe("DEFAULT_SHOW_PLAN", () => {
     expect(total).toBeGreaterThanOrEqual(TEN_MINUTES_MS);
     expect(DEFAULT_SHOW_PLAN.segments.map((segment) => segment.kind)).toEqual([
       "opening",
-      "topic",
-      "topic",
-      "topic",
+      ...TOPICS.map(() => "topic"),
       "ending",
     ]);
   });

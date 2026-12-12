@@ -82,9 +82,9 @@ The operator view shows every decision the show makes:
 ## Make it your own character
 
 Ikumi (Akashi Ikumi, 証いくみ) lives in one file,
-[`src/character.ts`](./src/character.ts): her name, persona, voice, model, faces,
-room and the way she plays. Nothing else in the code names her, so to run the show
-as someone else:
+[`src/character.ts`](./src/character.ts): her name, persona, talk topics, voice,
+model, faces, room and the way she plays. Nothing else in the code names her, so
+to run the show as someone else:
 
 1. Edit that file.
 2. Put your [Iki](https://github.com/zeikar/iki) model in `public/iki/` and your
@@ -93,8 +93,11 @@ as someone else:
    and that the app accepts the rest.
 4. Update the [credits](#credits) if you share it.
 
-What the show talks about is separate, in `src/app/lib/show-plan.ts`. Its cues,
-and what the game tells the character, are in English.
+The show's format is separate, in `src/app/lib/show-plan.ts`: how long each part
+runs, the game segments and the goodbye. Its cues, and what the game tells the
+character, are in English. The mock viewers' lines, in
+`src/app/lib/fake-viewers.ts`, go with Ikumi's topics, so change them if you change
+those.
 
 ## Keep it local
 
