@@ -25,7 +25,7 @@ export const SHOW_MAX_HISTORY_TURNS = 20;
  * round is generous for a caller that sets an expression and plays a motion.
  *
  * TOOL_LOOP_ROUNDS mirrors `MAX_TOOL_ROUNDS` in @charivo/llm
- * (packages/llm/src/llm-manager.ts), which is private, so it is copied here:
+ * (packages/llm/src/llm-manager.ts in Charivo), which is private, so it is copied here:
  * when that changes, change this with it.
  */
 export const TOOL_LOOP_ROUNDS = 3;

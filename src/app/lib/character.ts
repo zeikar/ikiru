@@ -51,8 +51,8 @@ export const HARU_HIGH_LOW_STYLE: HighLowStyle = {
 };
 
 // Haru wears Twin, the Iki web demo's twin-tails model (a bust, drawn and
-// rigged with Iki: https://github.com/zeikar/iki). The file is examples/web's
-// copy, linked from public/iki, so an Iki refresh updates both apps. Its
+// rigged with Iki: https://github.com/zeikar/iki). public/iki holds a copy of
+// Charivo's examples/web model; refresh it from there or from Iki. Its
 // expressions and motions describe themselves, so the classifier reads them
 // from the file.
 export const HARU_MODEL_PATH = "/iki/hero.iki";

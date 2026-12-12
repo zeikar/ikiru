@@ -78,7 +78,6 @@ Then, from the repository root:
 
 ```bash
 pnpm install
-pnpm build
 pnpm dev
 ```
 

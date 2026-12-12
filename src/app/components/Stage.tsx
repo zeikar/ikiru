@@ -90,7 +90,7 @@ export function Stage({
             {caption && (
               <div className="relative inline-block max-w-[min(20rem,calc(100vw-3rem))] rounded-[1.6rem] border border-gray-200 bg-white/96 px-4 py-2.5 text-gray-800 shadow-lg backdrop-blur-sm md:max-w-xs md:rounded-2xl md:px-5 md:py-3 md:shadow-md">
                 <p className="text-sm">{caption}</p>
-                {/* Tail pointing at the character, as in examples/web. */}
+                {/* Tail pointing at the character, as in Charivo's examples/web. */}
                 <div className="absolute -right-[10px] top-[12px] hidden md:block">
                   <div className="h-0 w-0 border-b-[7px] border-l-[10px] border-t-[7px] border-b-transparent border-l-gray-300 border-t-transparent" />
                   <div className="absolute left-0 top-0 h-0 w-0 translate-x-[-1px] border-b-[7px] border-l-[9px] border-t-[7px] border-b-transparent border-l-white border-t-transparent" />
