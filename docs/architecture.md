@@ -163,8 +163,7 @@ builds them):
   starts a reply or a line.
 
 Viewer names and text, and agent source names and text, are still flattened to
-one line and length capped, because they come from outside the show. Gemini,
-the default provider, folds every system message into its system instruction,
+one line and length capped, because they come from outside the show. Gemini folds every system message into its system instruction,
 so the app creates the LLM manager with `directionRole: "user"` for both
 providers and a direction reaches the model as a user turn (see the
 [LLM guide](https://github.com/zeikar/charivo/blob/main/docs/guide/llm.md)).

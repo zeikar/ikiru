@@ -21,14 +21,14 @@ function getKey(name: "GEMINI_API_KEY" | "OPENAI_API_KEY"): string {
 
 function createProvider() {
   const provider = process.env.VTUBER_LLM_PROVIDER;
-  if (provider === undefined || provider === "" || provider === "gemini") {
+  if (provider === "gemini") {
     return createGeminiLLMProvider({
       apiKey: getKey("GEMINI_API_KEY"),
       model: CHAT_GEMINI_MODEL,
       onUsage: logUsage,
     });
   }
-  if (provider === "openai") {
+  if (provider === undefined || provider === "" || provider === "openai") {
     // The SDK reads OPENAI_LOG when its client is built, and at `debug` it
     // prints provider error bodies itself; the provider config has no log option.
     process.env.OPENAI_LOG = "off";

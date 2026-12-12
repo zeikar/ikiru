@@ -5,9 +5,9 @@ The two server routes, the voices behind them, and what a show costs the key.
 ## The chat route
 
 `POST /api/chat` picks its provider from `VTUBER_LLM_PROVIDER`: unset or
-`gemini` uses `@charivo/server/gemini`, `openai` uses `@charivo/server/openai`,
+`openai` uses `@charivo/server/openai`, `gemini` uses `@charivo/server/gemini`,
 anything else fails the request. The model is pinned for each provider in
-`src/app/api/demo-limits.ts` (`gemini-3.5-flash-lite`, `gpt-5.6-terra`). The
+`src/app/api/demo-limits.ts` (`gpt-5.6-terra`, `gemini-3.5-flash-lite`). The
 OpenAI model accepts `temperature` only with reasoning off, and Charivo's
 OpenAI provider always sends one, so the route passes `reasoningEffort:
 "none"`. The route also sets `OPENAI_LOG=off` before it builds the OpenAI
@@ -92,7 +92,7 @@ The Director's pacing, set in `src/app/lib/show-plan.ts`:
 These shape the show. They are **not request limits**. A line makes two browser
 requests to `/api/chat`: one from the talker and one from the avatar classifier
 (a line about a game event skips the classifier and makes one).
-Both count against the same key. On Gemini the model's stated quota on the demo
+Both count against the same key, and so do the game's LLM choices on OpenAI (at most 8 per board or deck, 60 per process). On Gemini the model's stated quota on the demo
 key is 15 requests per minute; the most browser requests to `/api/chat` seen in any 60 s
 window was 12, on 2026-11-23, with an earlier build's pacing. That is observed browser traffic, not proof that the limit holds: retries on the
 provider side are invisible to the browser. The OpenAI path's rate limits have

@@ -28,12 +28,12 @@ pnpm install
 Put one LLM key in `.env.local`:
 
 ```bash
-# Gemini (the default)
-GEMINI_API_KEY=your_gemini_api_key_here
-
-# or OpenAI
+# OpenAI (the default)
 OPENAI_API_KEY=your_openai_api_key_here
-VTUBER_LLM_PROVIDER=openai
+
+# or Gemini
+GEMINI_API_KEY=your_gemini_api_key_here
+VTUBER_LLM_PROVIDER=gemini
 ```
 
 Then start everything:
@@ -72,7 +72,7 @@ Only the app is required. The other two are optional, each in its own terminal:
 - **The voice** must be up before you open the page, which picks its voice once, as
   it loads.
 - **The game** has to be picked before Start, so that the show plans a segment
-  around it. With `OPENAI_API_KEY` set, the game also asks an LLM for its hardest
+  around it. With `OPENAI_API_KEY` set, as in the default setup, the game also asks an LLM for its hardest
   choices, at most 8 calls per board or deck and 60 per process. A key exported in
   your shell wins over `.env.local`.
 

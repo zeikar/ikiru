@@ -47,7 +47,7 @@ beforeEach(() => {
   geminiConfigs.length = 0;
   openaiLogAtCreate = undefined;
   vi.stubEnv("GEMINI_API_KEY", "test-key");
-  vi.stubEnv("VTUBER_LLM_PROVIDER", "");
+  vi.stubEnv("VTUBER_LLM_PROVIDER", "gemini");
   generateResponseWithTools.mockResolvedValue({ content: "Hello!" });
   openaiGenerate.mockResolvedValue({ content: "From OpenAI" });
 });
@@ -129,42 +129,38 @@ describe("POST /api/chat: tool calls", () => {
 });
 
 describe("POST /api/chat: provider switch", () => {
-  it.each(["", "gemini"])(
-    "uses Gemini only when VTUBER_LLM_PROVIDER is %j",
-    async (value) => {
-      vi.stubEnv("VTUBER_LLM_PROVIDER", value);
-      const response = await post(JSON_HEADERS);
-      expect(response.status).toBe(200);
-      expect(generateResponseWithTools).toHaveBeenCalledTimes(1);
-      expect(openaiConfigs).toEqual([]);
-      expect(openaiGenerate).not.toHaveBeenCalled();
-    },
-  );
-
-  it("uses Gemini when VTUBER_LLM_PROVIDER is unset", async () => {
-    delete process.env.VTUBER_LLM_PROVIDER;
+  it("uses Gemini only when VTUBER_LLM_PROVIDER is gemini", async () => {
+    vi.stubEnv("VTUBER_LLM_PROVIDER", "gemini");
     const response = await post(JSON_HEADERS);
     expect(response.status).toBe(200);
     expect(generateResponseWithTools).toHaveBeenCalledTimes(1);
+    expect(openaiConfigs).toEqual([]);
     expect(openaiGenerate).not.toHaveBeenCalled();
   });
 
-  it("builds the OpenAI provider with the pinned model and reasoning off", async () => {
-    vi.stubEnv("VTUBER_LLM_PROVIDER", "openai");
-    vi.stubEnv("OPENAI_API_KEY", "openai-test-key");
-    const response = await post(JSON_HEADERS);
-    expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ message: "From OpenAI" });
-    expect(openaiConfigs).toEqual([
-      {
-        apiKey: "openai-test-key",
-        model: "gpt-5.6-terra",
-        reasoningEffort: "none",
-        onUsage: expect.any(Function),
-      },
-    ]);
-    expect(generateResponseWithTools).not.toHaveBeenCalled();
-  });
+  it.each([
+    ["unset", undefined],
+    ["empty", ""],
+    ["openai", "openai"],
+  ])(
+    "builds the OpenAI provider, model pinned and reasoning off, when VTUBER_LLM_PROVIDER is %s",
+    async (_, value) => {
+      vi.stubEnv("VTUBER_LLM_PROVIDER", value);
+      vi.stubEnv("OPENAI_API_KEY", "openai-test-key");
+      const response = await post(JSON_HEADERS);
+      expect(response.status).toBe(200);
+      expect(await response.json()).toMatchObject({ message: "From OpenAI" });
+      expect(openaiConfigs).toEqual([
+        {
+          apiKey: "openai-test-key",
+          model: "gpt-5.6-terra",
+          reasoningEffort: "none",
+          onUsage: expect.any(Function),
+        },
+      ]);
+      expect(generateResponseWithTools).not.toHaveBeenCalled();
+    },
+  );
 
   it("answers 500 without a provider call when the OpenAI key is missing", async () => {
     vi.stubEnv("VTUBER_LLM_PROVIDER", "openai");
