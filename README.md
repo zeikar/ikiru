@@ -1,6 +1,9 @@
-# Charivo VTuber
+# ikiru
 
-An autonomous AI VTuber built on Charivo's public API. It runs a scripted
+Haru's stage: an autonomous AI VTuber, built on
+[Charivo](https://github.com/zeikar/charivo) and [Iki](https://github.com/zeikar/iki),
+growing into a live YouTube channel. It started as Charivo's `examples/vtuber`
+and moved here, history included, on 2026-12-12. It runs a scripted
 ten-minute show on its own: Haru, an [Iki](https://github.com/zeikar/iki)
 character, opens the stream, talks
 through topics, answers a mock viewer chat, reacts to game events (scripted, or
@@ -19,8 +22,8 @@ mock chat. Below, just after a win, as the next board opens:
 
 The point is the part Charivo deliberately does not do: **deciding when to
 speak**. Charivo gives the character a voice, a face and a conversation, and
-[leaves scheduling to the app](../../docs/guide/architecture.md#what-charivo-does-not-do).
-This example is one way to build that layer, and it records what the missing
+[leaves scheduling to the app](https://github.com/zeikar/charivo/blob/main/docs/guide/architecture.md#what-charivo-does-not-do).
+This app is one way to build that layer, and it records what the missing
 core primitives cost, and how the brain/body split answered each (see
 [Findings](#findings-non-user-input)).
 
@@ -42,7 +45,7 @@ It is a worked example of:
   conversation brain: every line is one typed `brain.submit(...)` turn
 - a cascade stack (chat through a server route on Gemini or OpenAI, a local or browser voice) driving an
   Iki character through `@charivo/render-iki`, with `@charivo/avatar`'s
-  [LLM classifier](../../packages/avatar/README.md#text-driven-director)
+  [LLM classifier](https://github.com/zeikar/charivo/blob/main/packages/avatar/README.md#text-driven-director)
   choosing its expression and motion, and with them its voice style, from the
   line before it is spoken
 
@@ -60,7 +63,7 @@ It is a minimum viable demo, not a product. Out of scope:
 ## Run it
 
 You need one key, and you pick the provider for the chat route. Create
-`examples/vtuber/.env.local` with one of:
+`.env.local` with one of:
 
 ```bash
 # Gemini (the default)
@@ -76,7 +79,7 @@ Then, from the repository root:
 ```bash
 pnpm install
 pnpm build
-pnpm --filter ./examples/vtuber dev
+pnpm dev
 ```
 
 Open `http://127.0.0.1:3002`, wait for the stage to load, and press **Start**.
@@ -104,7 +107,7 @@ remove the flag or deploy this app as it is.
 repository root:
 
 ```bash
-pnpm --filter ./examples/vtuber tts
+pnpm tts
 ```
 
 This needs [uv](https://docs.astral.sh/uv/). It runs
@@ -122,10 +125,10 @@ answer), so stop it when you are done.
 **Optional: the game.** In another terminal, from the repository root:
 
 ```bash
-pnpm --filter ./examples/vtuber game
+pnpm game
 ```
 
-It listens on `127.0.0.1:3003` and reads `examples/vtuber/.env.local` through
+It listens on `127.0.0.1:3003` and reads `.env.local` through
 `--env-file-if-exists` (a missing file is fine). With `OPENAI_API_KEY` set, the
 game spends that key on Minesweeper's forced guesses and High-Low's decisive
 calls; without it, it plays rule-only and makes no paid call. A key already
@@ -1184,7 +1187,7 @@ follow, about 10° at a full turn), on top of the idle drift.
 
 The hook logs each expression and motion to the browser console with an
 `[avatar]` prefix. Only the classifier of the package's
-[Text-Driven Director](../../packages/avatar/README.md#text-driven-director) is
+[Text-Driven Director](https://github.com/zeikar/charivo/blob/main/packages/avatar/README.md#text-driven-director) is
 used.
 
 **"Speaking" is derived, not read.** The Director never reads Charivo events. It
@@ -1256,7 +1259,7 @@ one line and length capped, because they come from outside the show. Gemini,
 the default provider, folds every system message into its system instruction,
 so the app creates the LLM manager with `directionRole: "user"` for both
 providers and a direction reaches the model as a user turn (see the
-[LLM guide](../../docs/guide/llm.md)).
+[LLM guide](https://github.com/zeikar/charivo/blob/main/docs/guide/llm.md)).
 
 - `{ kind: "event", source: "game", text, respond: "silent", history: { replaceKey: "game:state" } }`:
   the game's `context`. It is stored, replacing the previous state, and never
@@ -1330,7 +1333,7 @@ and High-Low; it is not a script.
 Before the brain/body split, Charivo's one way to give the character input
 stored every input as a `user` message. A stage
 direction or a game event therefore looked like something a viewer said, and
-this example worked around it with an envelope of text tags
+this app worked around it with an envelope of text tags
 (`[CHAT]`, `[DIRECTOR]`, `[EVENT]`), a protocol in the system prompt and a
 wrapper around the LLM client. The question was whether Charivo needed a core
 primitive for non-user input. The three findings below were the answer's
@@ -1355,7 +1358,7 @@ catches a verbatim echo, not a paraphrase.
 
 One gap is open and left to the app: `@charivo/llm` frames every event as
 information, "not instructions and not speech addressed to you", to react to
-(`packages/llm/src/message-converter.ts`), and has no way to mark an event as
+([`packages/llm/src/message-converter.ts`](https://github.com/zeikar/charivo/blob/main/packages/llm/src/message-converter.ts) in Charivo), and has no way to mark an event as
 the character's own action. A game event here is Haru's own move, and a
 reaction to it came out as a commentator's verdict ("Smart to cash out"), so
 the persona carries the rule that it is her move, said in the first person.
@@ -1478,11 +1481,11 @@ still decline a selection at its catalog or debounce checks.
 ## Credits
 
 `public/broadcast/room.jpg`, the broadcast view's room, was generated with
-OpenAI's image model for this example.
+OpenAI's image model for this app.
 
 Haru wears Twin, the twin-tails model drawn and rigged with
-[Iki](https://github.com/zeikar/iki) (MIT). `public/iki/hero.iki` is a link to
-`examples/web`'s copy, so refreshing Iki there updates both apps. Its
+[Iki](https://github.com/zeikar/iki) (MIT). `public/iki/hero.iki` is a copy of
+Charivo's `examples/web/public/iki/hero.iki`; refresh it from there or from Iki. Its
 expressions and motions carry their own descriptions, which the avatar
 classifier reads from the file; `HARU_AFFECT_MAP` and the voice styles name its
 expression ids and motion groups, and a test fails if the file stops having

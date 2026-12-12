@@ -8,9 +8,9 @@
 // each.
 //
 //   env -u OPENAI_API_KEY RUN_VTUBER_LIVE=1 VTUBER_LLM_PROVIDER=openai \
-//     OPENAI_LOG=off node --env-file=examples/vtuber/.env.local \
+//     OPENAI_LOG=off node --env-file=.env.local \
 //     node_modules/vitest/vitest.mjs run \
-//     examples/vtuber/src/app/lib/narration.live.test.ts
+//     src/app/lib/narration.live.test.ts
 import { NextRequest } from "next/server";
 import { createCharivo, type LLMClient, type TTSManager } from "@charivo/core";
 import { createCascadeBrain, createLLMManager } from "@charivo/llm";

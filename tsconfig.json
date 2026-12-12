@@ -1,12 +1,14 @@
 {
-  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "baseUrl": ".",
-    "target": "ES2017",
+    "target": "ES2022",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "esModuleInterop": true,
@@ -16,29 +18,8 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "paths": {
-      "@charivo/avatar": ["../../packages/avatar/src/index.ts"],
-      "@charivo/core": ["../../packages/core/src/index.ts"],
-      "@charivo/llm/remote": ["../../packages/llm/src/remote/index.ts"],
-      "@charivo/llm": ["../../packages/llm/src/index.ts"],
-      "@charivo/tts/mlx-audio": ["../../packages/tts/src/mlx-audio/index.ts"],
-      "@charivo/tts/remote": ["../../packages/tts/src/remote/index.ts"],
-      "@charivo/tts/web": ["../../packages/tts/src/web/index.ts"],
-      "@charivo/tts": ["../../packages/tts/src/index.ts"],
-      "@charivo/render": ["../../packages/render/src/index.ts"],
-      "@charivo/render-iki": ["../../packages/render-iki/src/renderer.ts"],
-      "@charivo/server/gemini": ["../../packages/server/src/gemini/index.ts"],
-      "@charivo/server/mlx-audio": [
-        "../../packages/server/src/mlx-audio/index.ts"
-      ],
-      "@charivo/server/openai": ["../../packages/server/src/openai/index.ts"],
-      "@/*": ["./src/*"]
-    }
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./src/*"] }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
   "exclude": ["node_modules"]

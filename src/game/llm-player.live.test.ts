@@ -2,9 +2,9 @@
 // canned two-candidate board. It is one paid request and is never retried.
 //
 //   env -u OPENAI_API_KEY RUN_VTUBER_LIVE=1 \
-//     node --env-file=examples/vtuber/.env.local \
+//     node --env-file=.env.local \
 //     node_modules/vitest/vitest.mjs run \
-//     examples/vtuber/src/game/llm-player.live.test.ts
+//     src/game/llm-player.live.test.ts
 import { describe, expect, it } from "vitest";
 import { HARU_PLAY_STYLE } from "../app/lib/character";
 import type { BoardObservation, CellView } from "./minesweeper/board.ts";
