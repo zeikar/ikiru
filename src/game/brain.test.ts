@@ -15,7 +15,7 @@ import {
   type A2ATaskState,
   type JsonRpcResponse,
 } from "./a2a";
-import { HARU_HIGH_LOW_STYLE, HARU_PLAY_STYLE } from "../app/lib/character";
+import { TEST_HIGH_LOW_STYLE, TEST_PLAY_STYLE } from "../test-character";
 import { createGameBrain, type GameModule, type GameRunContext } from "./brain";
 import { HIGH_LOW_CALLS } from "./high-low/deck";
 import { createHighLowGame } from "./high-low/game";
@@ -51,10 +51,10 @@ const STYLE: PlayStyle = {
 const WIN = 27;
 const BOOM = 24;
 
-// A seeded deck as the rule player plays it in Haru's style (see
+// A seeded deck as the rule player plays it in the test style (see
 // high-low/match.test.ts); any deck runs to its last call.
 const DECK = 3;
-const DECK_STYLE: HighLowStyle = HARU_HIGH_LOW_STYLE;
+const DECK_STYLE: HighLowStyle = TEST_HIGH_LOW_STYLE;
 
 const WIN_LINE = /^That board is over: you won/;
 const END_LINE = /^That board is over: /;
@@ -1342,10 +1342,10 @@ describe("pinned frame sequences", () => {
       },
     },
     {
-      name: "an intermediate board in Haru's style",
+      name: "an intermediate board in the test style",
       seed: 88,
       difficulty: "intermediate" as const,
-      style: HARU_PLAY_STYLE,
+      style: TEST_PLAY_STYLE,
       state: "TASK_STATE_COMPLETED",
       silent: {
         count: 158,

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Charivo VTuber",
-  description: "An autonomous AI VTuber built on the Charivo public API.",
+  title: "ikiru",
+  description: "An autonomous AI VTuber built on Charivo and Iki.",
 };
 
 export default function RootLayout({

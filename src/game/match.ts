@@ -3,7 +3,7 @@
 // player, checks the answer against the solver and applies it, then publishes
 // through the outbox, which also holds all of its timing. Kind and risk come
 // from the analysis here, never from the player. Routine play never waits for
-// Haru's lines; the decisive moments do: a guess waits for the line she is
+// The character's lines; the decisive moments do: a guess waits for the line she is
 // speaking before it begins and for its announcement before the click, a big
 // cascade for the line naming it, and the opening for the last board's end
 // line. The outbox owns each wait, and with no show every one ends at once.

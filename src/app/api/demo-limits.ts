@@ -79,7 +79,7 @@ export const CHAT_MAX_TOOLS = 24;
  * sends no tools, so the unused tool-round reserve (2 400
  * for results and 3 x 1 190 for replies) absorbs that overrun.
  */
-const SYSTEM_MESSAGE_RESERVE_CHARS = 6_000;
+export const SYSTEM_MESSAGE_RESERVE_CHARS = 6_000;
 const INPUT_RESERVE_CHARS = 400;
 const TOOL_RESULT_RESERVE_CHARS = 200;
 const REPLIES_PER_REQUEST = SHOW_MAX_HISTORY_TURNS * 2 + TOOL_LOOP_ROUNDS;
@@ -102,3 +102,9 @@ export const CHAT_MAX_TOOL_CALL_ID_CHARS = 256;
 /** Pinned so the route picks the model it pays for instead of inheriting the provider default. */
 export const CHAT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 export const CHAT_OPENAI_MODEL = "gpt-5.6-terra";
+
+/**
+ * The TTS route's bound on a speaking style: one short phrase, so a longer one
+ * is not from this app.
+ */
+export const TTS_INSTRUCTIONS_MAX_CHARS = 300;

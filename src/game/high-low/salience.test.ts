@@ -179,7 +179,7 @@ describe("callIntent", () => {
     }
   });
 
-  it("names the call, the face-up card, the points riding on it and the kind of turn, to Haru as you", () => {
+  it("names the call, the face-up card, the points riding on it and the kind of turn, to the character as you", () => {
     expect(callIntent(turnView(), decision("higher"), "close").draft.text).toBe(
       "It is a close call on the nine of clubs: you call higher, with 450 points riding on it.",
     );

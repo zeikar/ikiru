@@ -1,3 +1,4 @@
+import { CHARACTER } from "../../character";
 import type { ScriptEntry } from "./scripted-source";
 
 // Spaced well past the 7 s line interval and the 10 s viewer cooldown, and
@@ -6,7 +7,11 @@ import type { ScriptEntry } from "./scripted-source";
 export const FAKE_VIEWER_SCRIPT: readonly ScriptEntry[] = [
   {
     atMs: 15_000,
-    event: { kind: "chat", viewer: "mika", text: "Hi Haru! Just got here." },
+    event: {
+      kind: "chat",
+      viewer: "mika",
+      text: `Hi ${CHARACTER.name}! Just got here.`,
+    },
   },
   {
     atMs: 40_000,

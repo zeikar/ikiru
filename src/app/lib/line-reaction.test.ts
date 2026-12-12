@@ -1,28 +1,18 @@
-import { readFileSync } from "node:fs";
 import type { AvatarClassifier } from "@charivo/avatar";
 import { createCharivo, type TTSManager } from "@charivo/core";
 import { createCascadeBrain, createLLMManager } from "@charivo/llm";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HARU_AFFECT_MAP, HARU_CHARACTER, HARU_MODEL_PATH } from "./character";
+import {
+  TEST_AFFECT_MAP,
+  TEST_CHARACTER,
+  TEST_VOICE_STYLES,
+} from "../../test-character";
 import { createLineReaction, reactionForHint } from "./line-reaction";
 import { createReplyReview } from "./reply-review";
 
-// The model the show loads, read from the file, so an Iki refresh that renames
-// a face fails here instead of leaving the show without it.
-const MODEL = JSON.parse(
-  readFileSync(
-    new URL(`../../../public${HARU_MODEL_PATH}`, import.meta.url),
-    "utf8",
-  ),
-) as { expressions: { id: string }[]; motions: Record<string, unknown[]> };
 const CATALOG = {
-  expressions: MODEL.expressions.map(({ id }) => id),
-  motions: Object.fromEntries(
-    Object.entries(MODEL.motions).map(([group, clips]) => [
-      group,
-      clips.length,
-    ]),
-  ),
+  expressions: ["smile", "laugh", "angry", "sad", "surprised", "shy"],
+  motions: { Shake: 1 },
 };
 const VOICED = [
   ["laugh", /excited/],
@@ -35,7 +25,7 @@ function setup(classifier: AvatarClassifier) {
   return {
     classify,
     onError,
-    react: createLineReaction(classify, CATALOG, onError),
+    react: createLineReaction(classify, CATALOG, TEST_VOICE_STYLES, onError),
   };
 }
 
@@ -72,7 +62,7 @@ describe("createLineReaction", () => {
   );
 
   it.each(["smile", "angry", "surprised", "shy", "constructor", undefined])(
-    "keeps Haru's own style with the face %s",
+    "keeps the character's own style with the face %s",
     async (expressionId) => {
       const { react } = setup(async () => ({ expressionId }));
       expect((await react("Hi.")).instructions).toBeUndefined();
@@ -118,7 +108,11 @@ describe("reactionForHint", () => {
   ] as const)(
     "shows %s at %d as %s, by id so the reflex's motion is not played again, and says it in its face's style",
     (affect, intensity, face, style) => {
-      const reaction = reactionForHint({ affect, intensity }, HARU_AFFECT_MAP)!;
+      const reaction = reactionForHint(
+        { affect, intensity },
+        TEST_AFFECT_MAP,
+        TEST_VOICE_STYLES,
+      )!;
       expect(reaction.affect).toEqual({ expression: face });
       if (style) expect(reaction.instructions).toMatch(style);
       else expect(reaction.instructions).toBeUndefined();
@@ -126,33 +120,17 @@ describe("reactionForHint", () => {
   );
 });
 
-it("names only faces the model has", () => {
-  const named = [
-    ...Object.values(HARU_AFFECT_MAP).flatMap((faces) =>
-      (Array.isArray(faces) ? faces : [faces]).map((f) => f.expressionId),
-    ),
-    ...VOICED.map(([id]) => id),
-  ];
-  expect(CATALOG.expressions).toEqual(expect.arrayContaining(named));
-});
-
-it("names only motions the model has", () => {
-  const groups = Object.values(HARU_AFFECT_MAP).flatMap((faces) =>
-    (Array.isArray(faces) ? faces : [faces]).flatMap((f) =>
-      f.motion ? [f.motion.group] : [],
-    ),
-  );
-  expect(groups.length).toBeGreaterThan(0);
-  expect(Object.keys(CATALOG.motions)).toEqual(expect.arrayContaining(groups));
-});
-
 it("leaves a hint the map does not show to the classifier", () => {
   expect(
-    reactionForHint({ affect: "bored", intensity: 0.5 }, HARU_AFFECT_MAP),
+    reactionForHint(
+      { affect: "bored", intensity: 0.5 },
+      TEST_AFFECT_MAP,
+      TEST_VOICE_STYLES,
+    ),
   ).toBeNull();
 });
 
-/** Haru on a brain whose replies are classified by `classifier`. */
+/** The character on a brain whose replies are classified by `classifier`. */
 function show(classifier: AvatarClassifier) {
   const log: string[] = [];
   const speak = vi.fn<TTSManager["speak"]>(async (text, options) => {
@@ -170,7 +148,7 @@ function show(classifier: AvatarClassifier) {
       setVoice() {},
       isSupported: () => true,
     },
-    character: HARU_CHARACTER,
+    character: TEST_CHARACTER,
   });
   charivo.on("avatar:expression", ({ expressionId }) => {
     log.push(`face ${expressionId}`);
@@ -184,17 +162,17 @@ describe("a line on the cascade brain", () => {
     await brain.submit({ kind: "user", text: "hi" }).done;
     expect(log).toEqual([
       "face sad",
-      "speak Oh no. {Soft, slow and sad, close to tears.}",
+      `speak Oh no. {${TEST_VOICE_STYLES.sad}}`,
     ]);
   });
 
-  it("is said in Haru's own style when the classification fails", async () => {
+  it("is said in the character's own style when the classification fails", async () => {
     const { brain, log } = show(async () => {
       throw new Error("down");
     });
     await brain.submit({ kind: "user", text: "hi" }).done;
     expect(log).toEqual([
-      `speak Oh no. {${HARU_CHARACTER.voice!.instructions}}`,
+      `speak Oh no. {${TEST_CHARACTER.voice!.instructions}}`,
     ]);
   });
 

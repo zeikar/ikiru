@@ -8,7 +8,7 @@ import {
   type GameHiLoFrame,
   type GameViewFrame,
 } from "../../game/protocol";
-import { HARU_HIGH_LOW_STYLE, HARU_PLAY_STYLE } from "./character";
+import { HIGH_LOW_STYLE, PLAY_STYLE } from "../../character";
 import type { GameTaskControllerState } from "./game-task-controller";
 import {
   GAMES,
@@ -77,16 +77,16 @@ function held(state: A2ATaskState): GameTaskControllerState {
 const IDLE = controller(null);
 
 describe("GAMES", () => {
-  it("starts Minesweeper as today: the board command and Haru's play style", () => {
+  it("starts Minesweeper as today: the board command and the character's play style", () => {
     expect(GAMES.minesweeper.startRequest({ difficulty: "beginner" })).toEqual({
       text: "start board beginner",
-      data: HARU_PLAY_STYLE,
+      data: PLAY_STYLE,
     });
     expect(
       GAMES.minesweeper.startRequest({ difficulty: "intermediate" }),
     ).toEqual({
       text: "start board intermediate",
-      data: HARU_PLAY_STYLE,
+      data: PLAY_STYLE,
     });
   });
 
@@ -100,15 +100,15 @@ describe("GAMES", () => {
     expect(startRequestOf("high-low", settings).text).toBe("start high-low");
   });
 
-  it("starts High-Low with Haru's style, which the game accepts", () => {
+  it("starts High-Low with the character's style, which the game accepts", () => {
     const request = GAMES["high-low"].startRequest({});
     expect(request).toEqual({
       text: "start high-low",
-      data: HARU_HIGH_LOW_STYLE,
+      data: HIGH_LOW_STYLE,
     });
     expect(parseHighLowStyle(request.data)).toEqual({
       success: true,
-      style: HARU_HIGH_LOW_STYLE,
+      style: HIGH_LOW_STYLE,
     });
   });
 
@@ -133,12 +133,12 @@ describe("GAMES", () => {
 
   it("carries the round in High-Low's start command, past the first", () => {
     const settings = defaultGameSettings();
-    const first = { text: "start high-low", data: HARU_HIGH_LOW_STYLE };
+    const first = { text: "start high-low", data: HIGH_LOW_STYLE };
     expect(startRequestOf("high-low", settings)).toEqual(first);
     expect(startRequestOf("high-low", settings, 1)).toEqual(first);
     expect(startRequestOf("high-low", settings, 3)).toEqual({
       text: "start high-low round 3",
-      data: HARU_HIGH_LOW_STYLE,
+      data: HIGH_LOW_STYLE,
     });
   });
 
@@ -147,7 +147,7 @@ describe("GAMES", () => {
     const board = startRequestOf("minesweeper", settings);
     expect(board).toEqual({
       text: "start board intermediate",
-      data: HARU_PLAY_STYLE,
+      data: PLAY_STYLE,
     });
     expect(startRequestOf("minesweeper", settings, 1)).toEqual(board);
     expect(startRequestOf("minesweeper", settings, 3)).toEqual(board);

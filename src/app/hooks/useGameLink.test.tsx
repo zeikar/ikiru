@@ -12,7 +12,7 @@ import type {
   GameMessage,
   GameViewFrame,
 } from "../../game/protocol";
-import { HARU_HIGH_LOW_STYLE, HARU_PLAY_STYLE } from "../lib/character";
+import { HIGH_LOW_STYLE, PLAY_STYLE } from "../../character";
 import type { GameClientOptions } from "../lib/game-client";
 import type { GameStartRequest } from "../lib/game-task-client";
 import type { GameId } from "../lib/games";
@@ -196,13 +196,13 @@ it("starts on Minesweeper and the intermediate board", () => {
 });
 
 describe("the pick", () => {
-  it("starts the picked game with Haru's style for it", async () => {
+  it("starts the picked game with the character's style for it", async () => {
     await mountConnected();
     act(() => link.setSettings("minesweeper", { difficulty: "beginner" }));
     act(() => link.start());
     expect(fake.starts[0].request).toEqual({
       text: "start board beginner",
-      data: HARU_PLAY_STYLE,
+      data: PLAY_STYLE,
     });
     await act(async () =>
       fake.starts[0].reply.resolve(task("TASK_STATE_REJECTED")),
@@ -215,7 +215,7 @@ describe("the pick", () => {
     act(() => link.start());
     expect(fake.starts[1].request).toEqual({
       text: "start high-low",
-      data: HARU_HIGH_LOW_STYLE,
+      data: HIGH_LOW_STYLE,
     });
   });
 
@@ -225,7 +225,7 @@ describe("the pick", () => {
     act(() => link.start(2));
     expect(fake.starts[0].request).toEqual({
       text: "start high-low round 2",
-      data: HARU_HIGH_LOW_STYLE,
+      data: HIGH_LOW_STYLE,
     });
     await act(async () =>
       fake.starts[0].reply.resolve(task("TASK_STATE_REJECTED")),
@@ -235,7 +235,7 @@ describe("the pick", () => {
     act(() => link.start());
     expect(fake.starts[1].request).toEqual({
       text: "start high-low",
-      data: HARU_HIGH_LOW_STYLE,
+      data: HIGH_LOW_STYLE,
     });
   });
 

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createHybridPlayer, type PlayerDecision } from "../player.ts";
-import { HARU_HIGH_LOW_STYLE } from "../../app/lib/character";
+import { TEST_HIGH_LOW_STYLE } from "../../test-character";
 import { createHighLow, type HighLowAction, type HighLowView } from "./deck.ts";
 import {
   createHighLowRulePlayer,
@@ -267,13 +267,13 @@ describe("the hybrid's gate", () => {
   });
 });
 
-describe("Haru's style on seeds 1 to 1,000", () => {
+describe("the test style on seeds 1 to 1,000", () => {
   const CALL_CAP = 8;
   const DECKS = 1000;
 
   async function playDeck(seed: number) {
     const deck = createHighLow({ seed });
-    const player = createHighLowRulePlayer(HARU_HIGH_LOW_STYLE);
+    const player = createHighLowRulePlayer(TEST_HIGH_LOW_STYLE);
     const tally = {
       close: 0,
       pot: 0,
@@ -283,7 +283,7 @@ describe("Haru's style on seeds 1 to 1,000", () => {
       bustsBeforeRight: 0,
     };
     for (let view = deck.view(); view.status === "playing"; ) {
-      const kind = decisive(view, HARU_HIGH_LOW_STYLE);
+      const kind = decisive(view, TEST_HIGH_LOW_STYLE);
       if (kind === null) tally.routine++;
       else tally[kind]++;
       const { action } = await player.decide(view, decideOptions());

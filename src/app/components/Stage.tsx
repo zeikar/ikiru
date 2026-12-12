@@ -36,8 +36,8 @@ export function Stage({
           : "relative h-[52vh] min-h-80 overflow-hidden rounded-xl border border-gray-200 bg-gray-50 lg:h-[min(62vh,36rem)]"
       }
     >
-      {/* The hook puts the canvas in here; the Iki renderer fits Haru to this
-          box. It is the same element in both views, so the canvas stays. */}
+      {/* The hook puts the canvas in here; the Iki renderer fits the character to
+          this box. It is the same element in both views, so the canvas stays. */}
       <div
         ref={canvasContainerRef}
         className={

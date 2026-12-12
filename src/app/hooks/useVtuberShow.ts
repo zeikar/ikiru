@@ -35,10 +35,11 @@ import {
 } from "../../director";
 import { SHOW_MAX_HISTORY_TURNS } from "../api/demo-limits";
 import {
-  HARU_AFFECT_MAP,
-  HARU_CHARACTER,
-  HARU_MODEL_PATH,
-} from "../lib/character";
+  AFFECT_MAP,
+  CHARACTER,
+  MODEL_PATH,
+  VOICE_STYLES,
+} from "../../character";
 import { FAKE_GAME_EVENT_SCRIPT } from "../lib/fake-game-events";
 import { FAKE_VIEWER_SCRIPT } from "../lib/fake-viewers";
 import { createLineHints, type LineHints } from "../lib/line-hints";
@@ -94,7 +95,7 @@ export interface VtuberShow {
   setScriptedGameEvents(enabled: boolean): void;
   startShow(): Promise<void>;
   stopShow(): Promise<void>;
-  /** Turns Haru's gaze until the next call; null gives it up. */
+  /** Turns the character's gaze until the next call; null gives it up. */
   look(gaze: GazeCoordinates | null): void;
   /** Dropped unless a show is running. */
   submitChat(message: {
@@ -229,7 +230,7 @@ export function useVtuberShow({
         // No canvas option, so no mouse: the show decides where she looks.
         renderManager = createRenderManager(renderer);
         await renderManager.initialize();
-        await renderManager.loadModel(HARU_MODEL_PATH);
+        await renderManager.loadModel(MODEL_PATH);
         if (disposed) {
           await destroyOrphanRenderManager();
           return;
@@ -250,6 +251,7 @@ export function useVtuberShow({
             createRemoteLLMClient({ apiEndpoint: "/api/chat" }),
           ),
           catalog,
+          VOICE_STYLES,
           (reactionError) => {
             console.error("[avatar] classification failed:", reactionError);
           },
@@ -260,7 +262,8 @@ export function useVtuberShow({
         const brain = createCascadeBrain(llm, {
           review: createReplyReview((text) => {
             const hint = lineHints.current();
-            const fromHint = hint && reactionForHint(hint, HARU_AFFECT_MAP);
+            const fromHint =
+              hint && reactionForHint(hint, AFFECT_MAP, VOICE_STYLES);
             return fromHint ? Promise.resolve(fromHint) : classify(text);
           }),
         });
@@ -279,9 +282,9 @@ export function useVtuberShow({
           renderer: renderManager,
           brain,
           tts,
-          character: HARU_CHARACTER,
+          character: CHARACTER,
         });
-        instance.setAffectMap(HARU_AFFECT_MAP);
+        instance.setAffectMap(AFFECT_MAP);
         charivo = instance;
         const cascadePort = createCharivoCascadePort(brain);
         port = {

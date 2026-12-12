@@ -9,7 +9,7 @@ import {
 
 import { MAX_NAME_LENGTH, MAX_TEXT_LENGTH } from "../../director";
 import type { VtuberShow } from "../hooks/useVtuberShow";
-import { HARU_CHARACTER } from "../lib/character";
+import { CHARACTER } from "../../character";
 import {
   buildTranscript,
   describeDecision,
@@ -62,9 +62,7 @@ function CharacterLine({
 }) {
   return (
     <>
-      <span className="mr-2 font-semibold text-blue-600">
-        {HARU_CHARACTER.name}
-      </span>
+      <span className="mr-2 font-semibold text-blue-600">{CHARACTER.name}</span>
       {item.status === "cancelled" && (
         <Badge className="bg-amber-50 text-amber-700">Cut</Badge>
       )}

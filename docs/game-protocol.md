@@ -175,19 +175,19 @@ game's style:
   `intermediate`, with a play style: `digest` (at most 200 characters),
   `riskMargin` (0 to 0.15), `hesitationMs` (an integer from 2,000 to 3,000),
   `flagMines`, `opening` (`corner` or `center`) and `skill` (`novice`, `casual`
-  or `expert`). Haru's is `HARU_PLAY_STYLE`.
+  or `expert`). The character's is `PLAY_STYLE`.
 - `start high-low`, or `start high-low round <n>` with `n` from 1 to 99 (1
   when omitted), with a High-Low style: `digest` (at most 200 characters),
   `hesitationMs` (an integer from 2,000 to 3,000), `closeMargin` (0 to 0.3) and
   `bigPot` (an integer of at least 100) and `talkEvery` (an integer of at least
   1, 3 when omitted: how often a routine card gets a line, 1 being every card).
-  Haru's is `HARU_HIGH_LOW_STYLE`, with a `talkEvery` of 3; the deck's call
+  The character's is `HIGH_LOW_STYLE`, with a `talkEvery` of 3 as bundled; the deck's call
   count is sized for that value. A round past the first says the sender has time
   for another deck: the deck's opening line repeats that claim and the round,
   and the game never checks it. Autoplay sends one only when the fit found room,
   and the panel's Start sends none.
 
-Both of Haru's styles are in `src/app/lib/character.ts`, and the game keeps no
+Both of the character's styles are in `src/character.ts`, and the game keeps no
 copy. A missing, second or malformed data part, or an unknown command, is
 `TASK_STATE_REJECTED` with a reason; an unknown command's names both commands.
 A start while any task runs is rejected too, whichever game either is, with a

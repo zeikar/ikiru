@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HARU_HIGH_LOW_STYLE } from "../../app/lib/character";
+import { TEST_HIGH_LOW_STYLE } from "../../test-character";
 import { WAITED_TTL_MS } from "../lines.ts";
 import {
   createOutbox,
@@ -33,11 +33,11 @@ vi.mock("./salience.ts", async (importOriginal) => {
   return { ...actual, rankTurn: vi.fn(actual.rankTurn) };
 });
 
-const STYLE: HighLowStyle = HARU_HIGH_LOW_STYLE;
+const STYLE: HighLowStyle = TEST_HIGH_LOW_STYLE;
 // A line on every routine card, for the tests that look for one.
 const EVERY_CARD: HighLowStyle = { ...STYLE, talkEvery: 1 };
 
-// Seeded decks as the rule player plays them in Haru's style.
+// Seeded decks as the rule player plays them in the test style.
 // A routine right call, then a routine bust that loses it, then a bust on
 // the next run's first call.
 const RIGHT_THEN_BUST = 3;
@@ -83,7 +83,7 @@ const DECIDE = { signal: new AbortController().signal, deadlineAt: 0 };
 function setup(options: {
   seed: number;
   round?: number;
-  /** Haru's by default. */
+  /** The test style by default. */
   style?: HighLowStyle;
   player?: HighLowPlayer;
   usage?: HighLowSeat["usage"];
@@ -870,7 +870,7 @@ describe("a line holds the next turn", () => {
 describe("routine cards between lines", () => {
   it.each([
     [
-      "Haru's talkEvery of 3, one routine line in three",
+      "a talkEvery of 3, one routine line in three",
       STYLE,
       [false, false, true, false, false, true, false],
     ],
@@ -935,7 +935,7 @@ describe("routine cards between lines", () => {
   });
 
   describe("the floor", () => {
-    /** LONG_ROUTINE in Haru's style, on a show that ends each line as it arrives. */
+    /** LONG_ROUTINE in the test style, on a show that ends each line as it arrives. */
     function quietShow(seed = LONG_ROUTINE) {
       const t0 = Date.now();
       const run = setup({ seed, listener: SHOWING, onSend: answering() });

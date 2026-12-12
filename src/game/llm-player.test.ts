@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HARU_PLAY_STYLE } from "../app/lib/character";
+import { TEST_PLAY_STYLE } from "../test-character";
 import type { BoardObservation, CellView } from "./minesweeper/board.ts";
 import type { Analysis } from "./minesweeper/solver.ts";
 import type { PlayStyle } from "./play-style.ts";
@@ -208,15 +208,14 @@ describe("the request", () => {
 
   it("puts the digest only in the user message and no persona in the system prompt", async () => {
     const fetchImpl = vi.fn<typeof fetch>(async () => answer(1));
-    await player(fetchImpl, HARU_PLAY_STYLE).decide(
+    await player(fetchImpl, TEST_PLAY_STYLE).decide(
       observe({ risk: { C3: 0.2, D4: 0.22 } }),
       decideOptions(),
     );
     const [system, user] = sentBody(fetchImpl).messages;
     expect(system.content).toBe(LLM_PLAYER_SYSTEM_PROMPT);
-    expect(system.content).not.toContain("Haru");
-    expect(system.content).not.toContain(HARU_PLAY_STYLE.digest);
-    expect(user.content).toContain(HARU_PLAY_STYLE.digest);
+    expect(system.content).not.toContain(TEST_PLAY_STYLE.digest);
+    expect(user.content).toContain(TEST_PLAY_STYLE.digest);
     expect(user.content).toContain("Board 4x4, 3 mines");
     expect(user.content).toContain("1. C3: 20% mine chance");
     expect(user.content).toContain("2. D4: 22% mine chance");

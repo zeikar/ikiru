@@ -11,7 +11,7 @@ export type GazeTarget =
 
 export interface GazeScene {
   /**
-   * What Haru is doing about the line in flight: working out what to say,
+   * What the character is doing about the line in flight: working out what to say,
    * saying it, or neither.
    */
   phase: "thinking" | "speaking" | "silent";
@@ -67,7 +67,7 @@ function glancing(elapsedMs: number, everyMs: number, lengthMs: number) {
   return elapsedMs % everyMs >= everyMs - lengthMs;
 }
 
-/** Where Haru looks, from what the show is doing. */
+/** Where the character looks, from what the show is doing. */
 export function gazeTarget(scene: GazeScene): GazeTarget {
   const { phase, source, elapsedMs, board } = scene;
   const onBoard: GazeTarget | null = board && { kind: "board" };
@@ -126,7 +126,7 @@ export interface GazeInput {
   entries: readonly DirectorLogEntry[];
 }
 
-/** Follows one show and says, step by step, where Haru looks. */
+/** Follows one show and says, step by step, where the character looks. */
 export function createGazeTracker() {
   let phaseKey = "";
   let phaseSince = 0;
@@ -199,7 +199,7 @@ interface Point {
 const MAX_TURN = 0.85;
 
 /**
- * The direction from Haru's eyes to a point on the page. `reach` is the
+ * The direction from the character's eyes to a point on the page. `reach` is the
  * distance at which she turns all the way she is let.
  */
 export function gazeToward(

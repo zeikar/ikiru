@@ -1,10 +1,12 @@
 # ikiru
 
-An autonomous AI VTuber. Haru opens a ten-minute stream, talks through topics,
+An autonomous AI VTuber. Ikumi opens a ten-minute stream, talks through topics,
 answers chat, plays Minesweeper or High-Low, fills the quiet moments, and says
 goodbye, with nobody at the controls.
 
-![The broadcast view mid-show: Haru's Minesweeper board on the left, the mock chat with a highlighted super chat at the top right, Haru at the bottom right, and her spoken line as a subtitle](./docs/broadcast-game.webp)
+![The broadcast view mid-show: Ikumi's Minesweeper board on the left, the mock chat with a highlighted super chat at the top right, Ikumi at the bottom right, and her spoken line as a subtitle](./docs/broadcast-game.webp)
+
+*Her lines in these screenshots are scripted stand-ins; a real show writes its own.*
 
 [Charivo](https://github.com/zeikar/charivo) gives her a voice, a face and a
 conversation, and [Iki](https://github.com/zeikar/iki) draws her. This app adds
@@ -75,7 +77,24 @@ source would run a second show. Errors show only in the operator view.
 
 The operator view shows every decision the show makes:
 
-![The operator view in the same show: the stage with Haru's speech bubble, the live board, the stream chat with queued and super chat badges, and the Director panel's decision log](./docs/operator.webp)
+![The operator view in the same show: the stage with Ikumi's speech bubble, the live board, the stream chat with queued and super chat badges, and the Director panel's decision log](./docs/operator.webp)
+
+## Make it your own character
+
+Ikumi (Akashi Ikumi, 証いくみ) lives in one file,
+[`src/character.ts`](./src/character.ts): her name, persona, voice, model, faces,
+room and the way she plays. Nothing else in the code names her, so to run the show
+as someone else:
+
+1. Edit that file.
+2. Put your [Iki](https://github.com/zeikar/iki) model in `public/iki/` and your
+   room picture in `public/broadcast/`, and name them there.
+3. Run `pnpm test`. It checks that your model has the faces and motions you named
+   and that the app accepts the rest.
+4. Update the [credits](#credits) if you share it.
+
+What the show talks about is separate, in `src/app/lib/show-plan.ts`. Its cues,
+and what the game tells the character, are in English.
 
 ## Keep it local
 
@@ -95,6 +114,7 @@ show schedule --+
 
 | Path               | What it is                                                                   |
 | ------------------ | ---------------------------------------------------------------------------- |
+| `src/character.ts` | The character, all of it                                                     |
 | `src/director/`    | Picks the next line: priorities, pacing, interrupts. Imports nothing outside |
 | `src/adapters/`    | Connects the Director to Charivo, and the game to the Director               |
 | `src/game/`        | The game process: the rules, the player that picks moves, the protocol       |
@@ -106,14 +126,14 @@ The details, and the reasons behind them:
   through before it is spoken, gaze
 - [Chat and voice](./docs/chat-and-voice.md): the two routes, their limits, pacing
   and quotas
-- [The game](./docs/game.md): the two games and how Haru plays them
+- [The game](./docs/game.md): the two games and how the character plays them
 - [Game pacing](./docs/game-pacing.md): how play waits for her to finish talking
 - [Game protocol](./docs/game-protocol.md): the messages between the show and the
   game
 
 ## Credits
 
-Haru wears Twin, a model drawn and rigged with
+Ikumi's model is Twin, drawn and rigged with
 [Iki](https://github.com/zeikar/iki) (MIT). `public/iki/hero.iki` is a copy of
 Charivo's `examples/web/public/iki/hero.iki`; refresh it from there or from Iki.
 

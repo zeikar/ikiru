@@ -2,7 +2,7 @@ import { useEffect, useRef, type RefObject } from "react";
 
 import type { GazeCoordinates } from "@charivo/core";
 import type { GameViewFrame } from "../../game/protocol";
-import { HARU_GAZE_ORIGIN } from "../lib/character";
+import { GAZE_ORIGIN } from "../../character";
 import {
   createGazeTracker,
   gazeBoard,
@@ -36,8 +36,8 @@ function direction(target: GazeTarget, stage: HTMLElement): GazeCoordinates {
   const box = stage.getBoundingClientRect();
   return gazeToward(
     {
-      x: box.left + box.width * HARU_GAZE_ORIGIN.x,
-      y: box.top + box.height * HARU_GAZE_ORIGIN.y,
+      x: box.left + box.width * GAZE_ORIGIN.x,
+      y: box.top + box.height * GAZE_ORIGIN.y,
     },
     point,
     // Against the broadcast picture's width, which puts the board's middle near
@@ -46,7 +46,7 @@ function direction(target: GazeTarget, stage: HTMLElement): GazeCoordinates {
   );
 }
 
-/** Turns Haru to what the show is about, for as long as one runs. */
+/** Turns the character to what the show is about, for as long as one runs. */
 export function useGaze({
   show,
   view,

@@ -9,7 +9,7 @@ import {
 } from "../../game/a2a";
 import { DEFAULT_OUTBOX_TIMING } from "../../game/outbox";
 import type { GameBoardFrame, GameHiLoFrame } from "../../game/protocol";
-import { HARU_PLAY_STYLE } from "./character";
+import { PLAY_STYLE } from "../../character";
 import { GAMES } from "./games";
 import {
   INITIAL_AUTOPLAY_STATE,
@@ -732,7 +732,7 @@ describe("inBoardSegment", () => {
 const POLL_MS = 1_000;
 const BEGINNER: GameStartRequest = {
   text: "start board beginner",
-  data: HARU_PLAY_STYLE,
+  data: PLAY_STYLE,
 };
 const card: AgentCard = {
   name: "Minesweeper",

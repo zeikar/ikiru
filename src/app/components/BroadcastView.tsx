@@ -1,6 +1,6 @@
 import type { DirectorSnapshot, ShowPlan } from "../../director";
 import type { GameViewFrame } from "../../game/protocol";
-import { HARU_CHARACTER } from "../lib/character";
+import { CHARACTER, NAME_COLOR, ROOM_IMAGE } from "../../character";
 import type { BroadcastScene } from "../lib/broadcast-scene";
 import { buildTranscript, type ShowLog } from "../lib/show-log";
 import { viewerColor } from "../lib/viewer-color";
@@ -18,7 +18,7 @@ import {
 } from "./HighLowView";
 import { FOCUS_RING } from "./focus-ring";
 
-// No blue and no amber: those are Haru's and the super chat's.
+// No blue and no amber: those are the character's and the super chat's.
 const VIEWER_COLORS = ["#7fe0cf", "#d0a8ff", "#ff9fc6", "#a9e58a", "#8fe3f5"];
 
 /** More than fit in the chat's tallest form; older ones are never drawn. */
@@ -76,7 +76,7 @@ type BroadcastViewProps = {
 
 /**
  * What viewers see, for OBS to capture: no controls, and nothing about how the
- * show is run. Haru is not drawn here; `Stage` puts her canvas between this
+ * show is run. The character is not drawn here; `Stage` puts her canvas between this
  * view's back and front layers.
  */
 export function BroadcastView({
@@ -102,6 +102,7 @@ export function BroadcastView({
       <div data-gaze-root className={`${styles.frame} ${styles.back}`}>
         <div
           className={`${styles.room} ${scene === "game" ? styles.roomDim : ""}`}
+          style={{ backgroundImage: `url("${ROOM_IMAGE}")` }}
         />
         {scene === "game" && view?.type === "board" ? (
           <section aria-label="Minesweeper board" className={styles.board}>
@@ -148,7 +149,13 @@ export function BroadcastView({
             <div
               className={`${styles.subtitle} ${scene === "talk" ? styles.talkSubtitle : ""}`}
             >
-              <span className={styles.speaker}>{HARU_CHARACTER.name}</span>
+              <span
+                data-speaker
+                className={styles.speaker}
+                style={{ color: NAME_COLOR }}
+              >
+                {CHARACTER.name}
+              </span>
               <p className={styles.line}>{subtitle}</p>
             </div>
           )}

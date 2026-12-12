@@ -2,7 +2,7 @@
 // cancels the running one when the show leaves it. The segment's first task
 // always starts, however late; each later one only while the game's fit for it
 // is left of the segment, and nothing once the segment's time is up. When a
-// later task is refused for that, the app tells Haru play is done. A pure
+// later task is refused for that, the app tells the character play is done. A pure
 // step function: the hook feeds it the show and the task controller and
 // carries out what it returns.
 import type { DirectorSnapshot, ShowPlan } from "../../director";

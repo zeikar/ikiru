@@ -6,6 +6,8 @@ and why; read the file for the part you are changing.
 ## Core rules
 
 - `src/director` stays free of outside imports (a boundary test checks it).
+- The character lives in `src/character.ts` only: nothing else in `src/`
+  names it or holds its settings. Tests whose figures depend on a style use `src/test-character.ts`.
 - Charivo and Iki come from npm. A gap in `@charivo/*` or Iki gets fixed in that
   repo and released, not worked around here. While developing, link the local
   checkout instead of waiting for a release.

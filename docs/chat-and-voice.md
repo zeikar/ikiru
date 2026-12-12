@@ -41,12 +41,13 @@ Speech costs nothing and has no quota, on either path.
 
 The local voice is Qwen3-TTS on your machine, through `POST /api/tts` and
 `@charivo/tts/remote` streaming. The route calls `@charivo/server/mlx-audio`,
-which picks the model and the voice (Serena) and caps the audio by the text's
+which picks the model and caps the audio by the text's
 length, because the model does not always stop: an empty text ran for 41 s. It
 applies the same origin and content-type rules as `/api/chat` and refuses an
-empty or over-long text. The speaking style is Haru's `voice.instructions` in
-`src/app/lib/character.ts`, or the one that goes with the line's face (excited
-or sad, `src/app/lib/line-reaction.ts`). Web Speech takes no style. Lip
+empty or over-long text. The voice
+(`LOCAL_VOICE`, `LOCAL_LANGUAGE`) and the speaking style (`voice.instructions`) are the character's,
+in `src/character.ts`; a line whose face has an entry in `VOICE_STYLES` there
+(excited or sad) is said in that style instead. Web Speech takes no style. Lip
 sync follows the real audio. The page picks its player once, as it loads, and does not switch during a show: if
 the server dies, the lines after that fail.
 

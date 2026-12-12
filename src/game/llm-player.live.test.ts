@@ -6,7 +6,7 @@
 //     node_modules/vitest/vitest.mjs run \
 //     src/game/llm-player.live.test.ts
 import { describe, expect, it } from "vitest";
-import { HARU_PLAY_STYLE } from "../app/lib/character";
+import { PLAY_STYLE } from "../character";
 import type { BoardObservation, CellView } from "./minesweeper/board.ts";
 import { createLlmPlayer } from "./llm-player.ts";
 import { createRulePlayer } from "./player.ts";
@@ -37,8 +37,8 @@ describe.skipIf(!live)("LLM player (live)", () => {
     const player = createLlmPlayer({
       apiKey: process.env.OPENAI_API_KEY ?? "",
       fetch: globalThis.fetch,
-      rule: createRulePlayer(HARU_PLAY_STYLE),
-      style: HARU_PLAY_STYLE,
+      rule: createRulePlayer(PLAY_STYLE),
+      style: PLAY_STYLE,
       processBudget: { calls: 0 },
     });
     const decision = await player.decide(

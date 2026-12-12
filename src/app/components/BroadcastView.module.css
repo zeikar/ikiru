@@ -9,7 +9,6 @@
   --moon: #b9bdf0;
   --paper: #f5f2ff;
   --lamp: #ffbe6b;
-  --haru: #8fbaff;
   position: fixed;
   top: calc((100dvh - var(--u) * 56.25) / 2);
   left: calc((100vw - var(--u) * 100) / 2);
@@ -35,7 +34,7 @@
 }
 
 /* The canvas box. Square, like the model's own box, so she fills it and the
-   gaze origin in character.ts holds; its bottom runs a little past the
+   gaze origin in src/character.ts holds; its bottom runs a little past the
    picture's edge, cutting her off at the chest. */
 .stage {
   z-index: 45;
@@ -72,7 +71,7 @@
 .room {
   position: absolute;
   inset: 0;
-  background: url("/broadcast/room.jpg") center / cover;
+  background: center / cover;
 }
 
 /* Behind a board the room steps back. */
@@ -275,7 +274,6 @@
   flex: none;
   font-size: calc(var(--u) * 2);
   font-weight: 700;
-  color: var(--haru);
 }
 
 /* Three lines hold her usual two or three sentences; a longer line is cut here

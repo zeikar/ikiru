@@ -130,8 +130,8 @@ const fairOdds = (higher: number, lower: number, side: number) =>
 /**
  * The calls a deck makes by default; the rest of the 52 stay face down and
  * still count in the odds. A short round, so several play back to back in
- * one segment: sized in Haru's style (`talkEvery` 3) together with High-Low's
- * `nextTaskFitMs`, by the rounds sweep in high-low-timing.simulation.test.ts.
+ * one segment: sized for a `talkEvery` of 3 together with High-Low's `nextTaskFitMs`,
+ * by the rounds sweep in high-low-timing.simulation.test.ts.
  */
 export const HIGH_LOW_CALLS = 10;
 

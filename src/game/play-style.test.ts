@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HARU_PLAY_STYLE } from "../app/lib/character";
+import { TEST_PLAY_STYLE } from "../test-character";
 import { parsePlayStyle, type PlayStyle } from "./play-style";
 
 const valid: PlayStyle = {
@@ -12,11 +12,11 @@ const valid: PlayStyle = {
 };
 
 describe("parsePlayStyle", () => {
-  it("accepts a valid style and Haru's own", () => {
+  it("accepts a valid style and the test character's", () => {
     expect(parsePlayStyle(valid)).toEqual({ success: true, style: valid });
-    expect(parsePlayStyle(HARU_PLAY_STYLE)).toEqual({
+    expect(parsePlayStyle(TEST_PLAY_STYLE)).toEqual({
       success: true,
-      style: HARU_PLAY_STYLE,
+      style: TEST_PLAY_STYLE,
     });
   });
 

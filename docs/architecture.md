@@ -44,7 +44,7 @@ once when the show ends.
 ## The head and the body
 
 The talker, the cascade brain over
-Charivo's LLM manager, has no tools and writes only the line. Haru's persona
+Charivo's LLM manager, has no tools and writes only the line. The character's persona
 asks for about one short spoken sentence, a dozen words or so, and for a game
 event a quick line of her own about the move, in the first person, a few words
 up to one short sentence, never praise or a verdict on the move as if someone
@@ -63,7 +63,7 @@ median 1.6 s (1.2 to 2.0 s, 22 calls), one more call passed the 2.5 s limit, and
 reply before it took a median 2.2 s (17 calls). On `gemini-3.5-flash-lite` 12 lines
 outside a show took 0.6 to 0.8 s each. The classifier sees only the line: in those 12,
 run on both models, both read "2 plus 2 is 4, Mika!" as excited. A call that
-fails or passes the limit is logged, and the line goes out in Haru's own style
+fails or passes the limit is logged, and the line goes out in the character's own style
 with no new face. The classifier is a second remote LLM client to the same
 route, so its requests share the talker's quota. A line about a game event skips
 it: the game's own affect hint (`sad` for a boom) gives the face and the voice
@@ -195,7 +195,7 @@ director".
 speech addressed to you"
 ([`message-converter.ts`](https://github.com/zeikar/charivo/blob/main/packages/llm/src/message-converter.ts)),
 and has no way to mark one as the character's own action. A game event here is
-Haru's own move, and reactions to it came out as a commentator's verdict ("Smart
+the character's own move, and reactions to it came out as a commentator's verdict ("Smart
 to cash out"), so the persona carries the rule that it is her move, said in the
 first person.
 

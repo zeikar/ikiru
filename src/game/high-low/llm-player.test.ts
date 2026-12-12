@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HARU_HIGH_LOW_STYLE } from "../../app/lib/character";
+import { TEST_HIGH_LOW_STYLE } from "../../test-character";
 import {
   LLM_PLAYER_MAX_COMPLETION_TOKENS,
   LLM_PLAYER_MODEL,
@@ -205,14 +205,14 @@ describe("the request", () => {
 
   it("asks for no reason and carries no persona in the system prompt", async () => {
     const fetchImpl = vi.fn<typeof fetch>(async () => answer(1));
-    await player(fetchImpl, { calls: 0 }, HARU_HIGH_LOW_STYLE).decide(
+    await player(fetchImpl, { calls: 0 }, TEST_HIGH_LOW_STYLE).decide(
       closeTurn(),
       decideOptions(),
     );
     const [system, user] = sentBody(fetchImpl).messages;
     expect(system.content).not.toMatch(/reason|explain|why/i);
-    expect(system.content).not.toContain("Haru");
-    expect(user.content).toContain(`Play style: ${HARU_HIGH_LOW_STYLE.digest}`);
+    expect(system.content).not.toContain(TEST_HIGH_LOW_STYLE.digest);
+    expect(user.content).toContain(`Play style: ${TEST_HIGH_LOW_STYLE.digest}`);
   });
 
   it("lists both calls with their exact chance and pay, the run, the cards left and the banked total", async () => {

@@ -21,7 +21,7 @@ import {
   type ShowPlan,
 } from "../director";
 import { agentEventInput } from "../director/line-input";
-import { HARU_AFFECT_MAP, HARU_CHARACTER } from "../app/lib/character";
+import { TEST_AFFECT_MAP, TEST_CHARACTER } from "../test-character";
 import { createReplyReview } from "../app/lib/reply-review";
 import type { GameNotifyMessage } from "../game/protocol";
 import { createCharivoCascadePort } from "./charivo-cascade-port";
@@ -33,7 +33,7 @@ import {
   type GameSourceReport,
 } from "./charivo-game-source";
 
-const HARU_EXPRESSIONS = [
+const EXPRESSIONS = [
   "smile",
   "laugh",
   "angry",
@@ -108,7 +108,7 @@ function createSpyRenderer(order: Order) {
     render: async () => {},
     playExpression: (expressionId) => record(`play:${expressionId}`),
     stopExpression: () => record("stop"),
-    getAvailableExpressions: () => [...HARU_EXPRESSIONS],
+    getAvailableExpressions: () => [...EXPRESSIONS],
   };
   return { renderer, calls };
 }
@@ -180,9 +180,9 @@ function setup({ durationMs = 1_000 }: { durationMs?: number } = {}) {
     brain,
     tts: createFakeTTS(durationMs),
     renderer: createRenderManager(spy.renderer),
-    character: HARU_CHARACTER,
+    character: TEST_CHARACTER,
   });
-  charivo.setAffectMap(HARU_AFFECT_MAP);
+  charivo.setAffectMap(TEST_AFFECT_MAP);
   const cancelledIds: string[] = [];
   charivo.on("turn:cancelled", ({ turnId }) => cancelledIds.push(turnId));
   const hand = createHandFeed();

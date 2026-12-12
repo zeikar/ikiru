@@ -5,7 +5,7 @@ import type { Segment, ShowPlan } from "../../director";
 import { isTerminalTaskState } from "../../game/a2a";
 import type { Difficulty } from "../../game/minesweeper/board";
 import type { GameViewFrame } from "../../game/protocol";
-import { HARU_HIGH_LOW_STYLE, HARU_PLAY_STYLE } from "./character";
+import { HIGH_LOW_STYLE, PLAY_STYLE } from "../../character";
 import type { GameStartRequest } from "./game-task-client";
 import type { GameTaskControllerState } from "./game-task-controller";
 import {
@@ -61,7 +61,7 @@ export const GAMES = {
     defaultSettings: { difficulty: "intermediate" },
     startRequest: ({ difficulty }) => ({
       text: `start board ${difficulty}`,
-      data: HARU_PLAY_STYLE,
+      data: PLAY_STYLE,
     }),
   }),
   "high-low": defineGame<Record<string, never>>({
@@ -81,7 +81,7 @@ export const GAMES = {
     // Round 1 stays the plain command the panel's Start has always sent.
     startRequest: (_, round = 1) => ({
       text: round === 1 ? "start high-low" : `start high-low round ${round}`,
-      data: HARU_HIGH_LOW_STYLE,
+      data: HIGH_LOW_STYLE,
     }),
   }),
 };

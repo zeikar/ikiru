@@ -1,5 +1,5 @@
 // Pins floor-gated play against the real Director. The real game brain plays
-// seeded intermediate boards in Haru's style; its frames go through the real
+// seeded intermediate boards in the test style; its frames go through the real
 // game source into createDirector with the show's own config, and the line
 // reports come straight back into the game, all on a virtual clock. A gated
 // line (the guess announcement, a big cascade's line, a board's end line)
@@ -27,7 +27,7 @@ import type { PlayStyle } from "../../game/play-style";
 import { certainMove, createRulePlayer } from "../../game/player";
 import { parseGameFrame, type GameNotifyMessage } from "../../game/protocol";
 import { GATED_TTL_MS, guessIntent, SPOKEN_TTL_MS } from "../../game/salience";
-import { HARU_PLAY_STYLE } from "./character";
+import { TEST_PLAY_STYLE } from "../../test-character";
 import {
   frameAfter,
   frameBefore,
@@ -56,7 +56,7 @@ const PLAN: ShowPlan = {
 };
 const TOPIC_STARTS_AT = 30_000;
 
-// Intermediate boards as the rule player plays them in Haru's style, chosen so
+// Intermediate boards as the rule player plays them in the test style, chosen so
 // the run reaches every moment the coupling has; see the fixture test.
 const SEEDS = [3, 9];
 
@@ -101,7 +101,7 @@ function playBoards(seeds: readonly number[]) {
         createSeat: (style) => recordingSeat(style, requests),
       }),
     ],
-    start: { text: "start board intermediate", data: HARU_PLAY_STYLE },
+    start: { text: "start board intermediate", data: TEST_PLAY_STYLE },
     ends: (view) =>
       view.type === "board" &&
       (view.status === "won" || view.status === "lost"),
@@ -301,7 +301,7 @@ describe("floor-gated play against the show's Director", () => {
       });
       director.start();
 
-      chat.push({ kind: "chat", viewer: "ana", text: "Hi Haru" });
+      chat.push({ kind: "chat", viewer: "ana", text: "Hi there" });
       const sentAt = Date.now();
       const id = outbox.offer([
         guessIntent(

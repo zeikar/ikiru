@@ -133,7 +133,7 @@ describe("High-Low's required lines under a viewer's message and a failed line",
       await vi.advanceTimersByTimeAsync(7_000);
       show.notify(line());
       await vi.advanceTimersByTimeAsync(1_000);
-      show.push.push({ kind: "chat", viewer: "ann", text: "Hello Haru" });
+      show.push.push({ kind: "chat", viewer: "ann", text: "Hello there" });
       await vi.advanceTimersByTimeAsync(60_000);
       const spoken = starts(show.log);
       expect(spoken.map(({ source }) => source)).toEqual([

@@ -5,7 +5,7 @@ for, for how long, and how High-Low's rounds fit the show's segment.
 
 ## The floor
 
-The floor is the right to speak, held by the line Haru is
+The floor is the right to speak, held by the line the character is
 saying, whoever asked for it: a game line, a viewer's answer, idle talk. A
 waited line is a game line the game waits for, holding play until the show
 reports that line over. The show reports each line's start and end, and, for
@@ -62,7 +62,7 @@ Always spoken, and waited for: the deck's first line,
 a decisive call's announcement and its result, a cash-out, every bust,
 and the deck's end. A routine
 card, a routine turn that comes up right or pushes, gets its line only when it
-is the `talkEvery`-th routine card since the deck's last line of any kind. Haru's
+is the `talkEvery`-th routine card since the deck's last line of any kind. The bundled character's
 `talkEvery` is 3, so two cards in a row turn silently and the third is spoken
 about; with 1, every card has a line. A style that omits the field gets 3, so a
 `start high-low` request written to the documented schema still starts. The
@@ -247,7 +247,7 @@ Director, with the show's config, on a virtual clock (`floor-gating.harness.ts`)
 The tests hold the exact figures; this is what they pin.
 
 `src/app/lib/guess-timing.simulation.test.ts` plays intermediate Minesweeper
-boards in Haru's style:
+boards:
 
 - a gated line never starts after the frame it gates, and a started one is over
   before that frame lands

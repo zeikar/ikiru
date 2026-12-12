@@ -11,6 +11,7 @@ import {
   SPOKEN_REPLY_MAX_CHARS,
   STAGE_DIRECTION_REPLY_MESSAGE,
 } from "./reply-review";
+import { TEST_CHARACTER } from "../../test-character";
 import type { LineReaction } from "./line-reaction";
 
 const react = vi.fn<(text: string) => Promise<LineReaction>>(async () => ({}));
@@ -144,7 +145,7 @@ describe("reviewReply on a cascade brain", () => {
     );
     createCharivo({
       brain,
-      character: { id: "haru", name: "Haru" },
+      character: TEST_CHARACTER,
     });
 
     const results = [];

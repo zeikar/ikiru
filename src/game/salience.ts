@@ -1,5 +1,5 @@
 // Salience: which moments of a move are worth a line, ranked by score and
-// worded in the second person ("you" is Haru's own hands on the board). Pure:
+// worded in the second person ("you" is the character's own hands on the board). Pure:
 // no clock and no ids; the outbox stamps, paces and sends the drafts.
 
 import { cellLabel } from "./minesweeper/board.ts";

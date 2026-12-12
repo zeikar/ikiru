@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HARU_PLAY_STYLE } from "../app/lib/character";
+import { TEST_PLAY_STYLE } from "../test-character";
 import {
   cellLabel,
   type BoardObservation,
@@ -57,7 +57,7 @@ const BOOM = 24; // lost on the third guess
 // Flags off: the first turn after the opening has a proven mine, no safe
 // cell and two guesses within the margin.
 const FLAGS_OFF_FORCED_GUESS = 30;
-// Intermediate boards as the rule player plays them with Haru's style.
+// Intermediate boards as the rule player plays them with the test style.
 // An 18-cell cascade at A11 that leaves two safe cells.
 const BIG_CASCADE_NEAR_WIN = 88;
 // A safe guess at K1, then a 25-cell cascade at P1 five moves later, while
@@ -1037,7 +1037,7 @@ describe("the line before a guess", () => {
 describe("a big cascade", () => {
   const intermediate = {
     difficulty: "intermediate" as const,
-    style: HARU_PLAY_STYLE,
+    style: TEST_PLAY_STYLE,
     listener: SHOWING,
   };
 
@@ -1129,7 +1129,7 @@ describe("a big cascade", () => {
       const baseline = setup({
         seed: BIG_CASCADE_NEAR_WIN,
         difficulty: "intermediate",
-        style: HARU_PLAY_STYLE,
+        style: TEST_PLAY_STYLE,
       });
       await runToEnd(baseline.match);
       const expected = boardTimes(baseline.frames, t0);

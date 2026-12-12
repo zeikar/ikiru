@@ -8,7 +8,7 @@ import {
   parseAgentCard,
   parseTask,
 } from "./a2a.ts";
-import { HARU_HIGH_LOW_STYLE } from "../app/lib/character.ts";
+import { TEST_HIGH_LOW_STYLE } from "../test-character.ts";
 import { createHighLowGame } from "./high-low/game.ts";
 import type { HighLowSeat } from "./high-low/match.ts";
 import { createHighLowRulePlayer } from "./high-low/player.ts";
@@ -165,7 +165,7 @@ function startDeck(base: string) {
     message: {
       messageId: "m1",
       role: "ROLE_USER",
-      parts: [{ text: "start high-low" }, { data: HARU_HIGH_LOW_STYLE }],
+      parts: [{ text: "start high-low" }, { data: TEST_HIGH_LOW_STYLE }],
     },
   });
 }

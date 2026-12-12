@@ -1,14 +1,18 @@
 import { createMlxAudioTTSProvider } from "@charivo/server/mlx-audio";
 import { NextResponse, type NextRequest } from "next/server";
+import { LOCAL_LANGUAGE, LOCAL_VOICE } from "../../../character";
 import { refuseCaller } from "../caller-check";
-import { CHAT_REPLY_MAX_CHARS } from "../demo-limits";
-
-/** A style is one short phrase; a longer one is not from this app. */
-const INSTRUCTIONS_MAX_CHARS = 300;
+import {
+  CHAT_REPLY_MAX_CHARS,
+  TTS_INSTRUCTIONS_MAX_CHARS,
+} from "../demo-limits";
 
 // The server `pnpm tts` starts, at the provider's default address. The request
 // has no model field to read, so a caller cannot make it load another model.
-const provider = createMlxAudioTTSProvider({ language: "english" });
+const provider = createMlxAudioTTSProvider({
+  defaultVoice: LOCAL_VOICE,
+  language: LOCAL_LANGUAGE,
+});
 
 export async function POST(request: NextRequest) {
   const refusal = refuseCaller(request);
@@ -36,11 +40,11 @@ export async function POST(request: NextRequest) {
   if (
     instructions !== undefined &&
     (typeof instructions !== "string" ||
-      instructions.length > INSTRUCTIONS_MAX_CHARS)
+      instructions.length > TTS_INSTRUCTIONS_MAX_CHARS)
   ) {
     return NextResponse.json(
       {
-        error: `instructions must be a string of at most ${INSTRUCTIONS_MAX_CHARS} characters`,
+        error: `instructions must be a string of at most ${TTS_INSTRUCTIONS_MAX_CHARS} characters`,
       },
       { status: 400 },
     );

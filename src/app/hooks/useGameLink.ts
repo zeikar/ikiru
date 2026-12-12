@@ -96,7 +96,7 @@ export interface GameLink {
   settings: GameSettings;
   setSettings<K extends GameId>(game: K, settings: GameSettings[K]): void;
   /**
-   * Starts the picked game with Haru's style for it, as the segment's `round`th
+   * Starts the picked game with the character's style for it, as the segment's `round`th
    * task (1 when omitted). Only autoplay passes a round.
    */
   start(round?: number): void;

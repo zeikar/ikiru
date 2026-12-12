@@ -11,22 +11,27 @@ export type LineReaction = Pick<CascadeReply, "affect" | "instructions">;
  */
 const REACTION_TIMEOUT_MS = 2_500;
 
-// The voice that goes with a face, by the model's expression ids. A face not
-// listed keeps Haru's own style. Picked by ear from samples of the local voice
-// (2026-12-03), which follows some styles only: asked to sound surprised it was
-// not clearly so, and asked to whisper it did not.
-const VOICE_STYLES: Record<string, string> = {
-  laugh: "Very excited and loud, laughing, fast.",
-  sad: "Soft, slow and sad, close to tears.",
-};
+/** The voice that goes with a face, by expression id. */
+type VoiceStyles = Readonly<Record<string, string>>;
+
+function styleFor(
+  expressionId: string | undefined,
+  styles: VoiceStyles,
+): string | undefined {
+  return expressionId !== undefined && Object.hasOwn(styles, expressionId)
+    ? styles[expressionId]
+    : undefined;
+}
 
 /**
  * Asks `classifier` how a line is shown and said. Never rejects: a failure or a
- * timeout is reported to `onError`, and the line goes out in Haru's own style.
+ * timeout is reported to `onError`, and the line goes out in the
+ * character's own style.
  */
 export function createLineReaction(
   classifier: AvatarClassifier,
   catalog: AvatarControlCatalog,
+  styles: VoiceStyles,
   onError: (error: unknown) => void,
 ): (text: string) => Promise<LineReaction> {
   return async (text) => {
@@ -36,11 +41,10 @@ export function createLineReaction(
         catalog,
         signal: AbortSignal.timeout(REACTION_TIMEOUT_MS),
       });
-      const instructions =
-        expressionId !== undefined && Object.hasOwn(VOICE_STYLES, expressionId)
-          ? VOICE_STYLES[expressionId]
-          : undefined;
-      return { affect: { expression: expressionId, motion }, instructions };
+      return {
+        affect: { expression: expressionId, motion },
+        instructions: styleFor(expressionId, styles),
+      };
     } catch (error) {
       onError(error);
       return {};
@@ -64,6 +68,7 @@ export interface AffectHint {
 export function reactionForHint(
   { affect, intensity }: AffectHint,
   map: AffectMap,
+  styles: VoiceStyles,
 ): LineReaction | null {
   const listed = Object.hasOwn(map, affect) ? map[affect] : [];
   // As the body resolves it: the entry with the highest minimum not above the
@@ -82,8 +87,6 @@ export function reactionForHint(
   // again, and the reflex already played it at the event.
   return {
     affect: { expression: expressionId },
-    instructions: Object.hasOwn(VOICE_STYLES, expressionId)
-      ? VOICE_STYLES[expressionId]
-      : undefined,
+    instructions: styleFor(expressionId, styles),
   };
 }

@@ -127,18 +127,20 @@ describe("BroadcastView", () => {
   it("shows what viewers wrote, not what the Director made of it", () => {
     const html = render({
       log: {
-        entries: [chat("Mika", "hi haru"), chat("Yui", "good luck", true)],
+        entries: [chat("Mika", "hi there"), chat("Yui", "good luck", true)],
         dropped: 0,
       },
     });
-    expect(html).toContain("hi haru");
+    expect(html).toContain("hi there");
     expect(html).toContain("Super chat");
     expect(html).not.toContain("Ignored");
   });
 
   it("subtitles her line, and shows no bar without one", () => {
-    expect(render({ caption: "Wish me luck!" })).toContain("Wish me luck!");
-    expect(render()).not.toContain("Haru");
+    const html = render({ caption: "Wish me luck!" });
+    expect(html).toContain("Wish me luck!");
+    expect(html).toContain("data-speaker");
+    expect(render()).not.toContain("data-speaker");
   });
 
   it("takes the last line off once the show is over", () => {

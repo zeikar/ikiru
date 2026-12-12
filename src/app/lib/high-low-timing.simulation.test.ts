@@ -6,7 +6,8 @@
 // short ones, as the persona now asks for. Every card waits for the last game
 // line and for a quiet floor, no game line is cut by a game line or left
 // unspoken, and no deck runs past its segment. Talking about every third
-// routine card, as Haru does, also speaks less than talking about every one.
+// routine card, as the test style does, also speaks less than talking about
+// every one.
 
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { createHighLowGame } from "../../game/high-low/game";
@@ -24,7 +25,7 @@ import {
 } from "../../game/llm-choice";
 import { DEFAULT_OUTBOX_TIMING } from "../../game/outbox";
 import type { GameHiLoFrame, GameNotifyMessage } from "../../game/protocol";
-import { HARU_HIGH_LOW_STYLE } from "./character";
+import { TEST_HIGH_LOW_STYLE } from "../../test-character";
 import {
   autoplayRules,
   NEXT_BOARD_DELAY_MS,
@@ -181,7 +182,7 @@ async function playShow(
   seed: number,
   seat: SeatName,
   lineDurationMs: (index: number, classified: boolean) => number,
-  style: HighLowStyle = HARU_HIGH_LOW_STYLE,
+  style: HighLowStyle = TEST_HIGH_LOW_STYLE,
 ): Promise<Show> {
   const run = playDeck(seed, seat, lineDurationMs, style);
   await run.play();
@@ -210,7 +211,11 @@ async function playRounds(
       segment: SEGMENT,
       games: () => [createHighLowGame({ createSeat: SEATS[seat] })],
       start: (round) =>
-        startRequestOf("high-low", defaultGameSettings(), round),
+        // The app's request, in the style the figures were measured with.
+        ({
+          ...startRequestOf("high-low", defaultGameSettings(), round),
+          data: TEST_HIGH_LOW_STYLE,
+        }),
       gate: (ended, leftMs) => nextTaskFits(RULES, ended, leftMs),
       ends: (view) => view.type === "hilo" && view.status === "over",
       lineKind,
@@ -571,7 +576,7 @@ describe("High-Low's turn-by-turn play against the show's Director", () => {
   });
 });
 
-/** Haru's own lines during the deck, game and idle: the idle ones started, and the share of the deck she spent speaking. */
+/** The character's own lines during the deck, game and idle: the idle ones started, and the share of the deck she spent speaking. */
 function ownSpeech({ run }: Show) {
   const from = run.sent.find((record) => "view" in record)!.at;
   const to = run.ends[0].at;
@@ -592,10 +597,10 @@ function ownSpeech({ run }: Show) {
   return { idle, share: speakingMs / (to - from) };
 }
 
-describe("how much Haru talks through a deck", () => {
+describe("how much she talks through a deck", () => {
   it("talks less about every third routine card than about every one, with no idle talk filling the silent cards", async () => {
     const measure = async (talkEvery: number) => {
-      const style = { ...HARU_HIGH_LOW_STYLE, talkEvery };
+      const style = { ...TEST_HIGH_LOW_STYLE, talkEvery };
       let idle = 0;
       let share = 0;
       await virtually(async () => {
@@ -610,14 +615,14 @@ describe("how much Haru talks through a deck", () => {
       return { idle: idle / SEEDS.length, share: share / SEEDS.length };
     };
     const everyCard = await measure(1);
-    const haru = await measure(HARU_HIGH_LOW_STYLE.talkEvery);
-    expect(HARU_HIGH_LOW_STYLE.talkEvery).toBe(3);
+    const thirdCard = await measure(TEST_HIGH_LOW_STYLE.talkEvery);
+    expect(TEST_HIGH_LOW_STYLE.talkEvery).toBe(3);
     // Measured on 10-call decks: she speaks 65% of a deck on every card and
     // 48% on every third, with no idle line. On 24-call decks with idle talk
     // 3 s after a line, the silent cards filled with it: 8.6 idle lines a
     // deck, and 69%.
-    expect(haru.idle).toBeLessThan(2);
-    expect(haru.share).toBeLessThan(everyCard.share * 0.9);
+    expect(thirdCard.idle).toBeLessThan(2);
+    expect(thirdCard.share).toBeLessThan(everyCard.share * 0.9);
   }, 120_000);
 });
 

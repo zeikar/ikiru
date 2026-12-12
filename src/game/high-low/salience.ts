@@ -1,4 +1,4 @@
-// High-Low's lines, worded in the second person ("you" is Haru calling the
+// High-Low's lines, worded in the second person ("you" is the character calling the
 // cards). Pure: no clock and no ids; the outbox stamps, paces and sends the
 // drafts. No model text is spoken: every line is built from the action and
 // the deck, so it reads the same whoever decided, and a decision's `reason`

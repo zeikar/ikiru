@@ -185,7 +185,7 @@ describe("a full show request", () => {
   it("accepts a full history plus a three-round tool loop", () => {
     const history = Array.from({ length: SHOW_MAX_HISTORY_TURNS }, (_, i) => [
       { role: "user", content: `viewer line ${i}` },
-      { role: "assistant", content: `Haru line ${i}` },
+      { role: "assistant", content: `Character line ${i}` },
     ]).flat();
 
     // Each round: an assistant turn with calls, then one tool result per call.
@@ -208,7 +208,7 @@ describe("a full show request", () => {
 
     const result = parseChatRequest({
       messages: [
-        { role: "system", content: "You are Haru." },
+        { role: "system", content: "You are Test Host." },
         ...history,
         ...loop,
       ],

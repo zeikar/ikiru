@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HARU_HIGH_LOW_STYLE } from "../../app/lib/character";
+import { TEST_HIGH_LOW_STYLE } from "../../test-character";
 import { HILO_BASE_POINTS } from "../protocol.ts";
 import {
   HIGH_LOW_STYLE_DEFAULT_TALK_EVERY,
@@ -17,11 +17,11 @@ const valid: HighLowStyle = {
 };
 
 describe("parseHighLowStyle", () => {
-  it("accepts a valid style and Haru's own", () => {
+  it("accepts a valid style and the test character's", () => {
     expect(parseHighLowStyle(valid)).toEqual({ success: true, style: valid });
-    expect(parseHighLowStyle(HARU_HIGH_LOW_STYLE)).toEqual({
+    expect(parseHighLowStyle(TEST_HIGH_LOW_STYLE)).toEqual({
       success: true,
-      style: HARU_HIGH_LOW_STYLE,
+      style: TEST_HIGH_LOW_STYLE,
     });
   });
 

@@ -4,6 +4,12 @@ The optional game process (`pnpm game`). See also [Game pacing](./game-pacing.md
 on when play waits for the voice, and [Game protocol](./game-protocol.md), on the
 messages between the game and the show.
 
+How the character plays, `PLAY_STYLE` and `HIGH_LOW_STYLE`, is set in
+`src/character.ts`. The figures here and in Game pacing were measured with the
+bundled character's styles, and the tests keep the same settings in
+`src/test-character.ts`, so they hold whoever the character is. Another style
+plays to other figures.
+
 A separate Node process (`src/game/`) on `127.0.0.1:3003` hosts game modules,
 Minesweeper and High-Low. One task runs one game, a board or a deck, and one
 task runs at a time; the start command picks the game. It talks to the show
@@ -18,7 +24,7 @@ Minesweeper a solver opens every cell it can prove at the play style's skill,
 and a language model is asked only to pick among near-tied forced guesses; in
 High-Low a rule takes the likelier call on exact odds, and the model is asked
 only on close calls and big pots (see [the High-Low player](#high-low-the-player)). The **Character
-Brain** (Haru, in the browser) narrates the play as her own, from second-person
+Brain** (the character, in the browser) narrates the play as her own, from second-person
 game events such as "You opened D4". She never decides a move and the talker
 issues no commands. The two are coupled: the show tells the game when the line
 about a game event has started and when it is over, and the Player Brain waits
@@ -38,7 +44,7 @@ Paths are under `src/game/`.
 | `rng.ts` | The seeded PRNG both games use, for the mines and the shuffle. Imports nothing |
 | `player.ts` | The `PlayerBrain` interface and the hybrid player, shared by both games; Minesweeper's `certainMove` and rule player |
 | `llm-choice.ts` | One model call that picks among numbered options, for both games' LLM players: the request, its timeout, the per-task and per-process caps, and the usage log. The only game file with the key and the network call |
-| `outbox.ts` | Every frame the game sends and all of its timing, including the waits for Haru's lines and for a quiet floor, followed through the show's reports; one outbox for the process, whichever game runs |
+| `outbox.ts` | Every frame the game sends and all of its timing, including the waits for the character's lines and for a quiet floor, followed through the show's reports; one outbox for the process, whichever game runs |
 | `minesweeper/game.ts` | Minesweeper as a module: the `start board` command, its play-style part, and the `board-result` artifact |
 | `minesweeper/board.ts` | The rules: seeded board, first-click safety, cascade, flags, win and loss. Beginner is 9x9 with 10 mines, intermediate 16x16 with 40. Imports only `rng.ts` |
 | `minesweeper/solver.ts` | Analysis of the public view, as deep as the skill allows: proven safe cells, proven mines, and the mine chance of every other hidden cell |
@@ -104,7 +110,7 @@ cell the player missed, the guess texts say "You saw no safe cell", never "had".
 A flag is a belief, not a proof, so flagged cells stay unknowns.
 
 Measured on 1,000 seeded boards per row (seeds 1 to 1,000), with the rule player
-and Haru's style (centre opening, flags on, 0.05 margin). In seeds 1,001 to
+and the bundled character's style (centre opening, flags on, 0.05 margin). In seeds 1,001 to
 4,000, taken 1,000 at a time, win rate and boards with a guess differed from this
 table by up to 3.5 points (beginner `novice` boards with a guess: 37.4% in seeds
 1,001 to 2,000):
@@ -118,7 +124,7 @@ table by up to 3.5 points (beginner `novice` boards with a guess: 37.4% in seeds
 | intermediate | `casual` | 82.8% | 0.88              | 46.5%               | 88.2%                          | 59.0%                                    |
 | intermediate | `expert` | 87.5% | 0.46              | 29.9%               | 96.5%                          | 0%                                       |
 
-Haru is a `novice`: the only level that guesses on most intermediate boards, and
+The bundled character is a `novice`: the only level that guesses on most intermediate boards, and
 it still wins more than half of them. No level guesses on most beginner boards,
 so the panel starts on intermediate, to show her choose. The candidates column
 is the share of guess turns that reach the LLM: about 2.8 per novice
@@ -184,12 +190,12 @@ In `high-low/style.ts` and `high-low/player.ts`. Every
 card turned is public, so each turn's view carries how many cards left are
 higher and lower than the face-up card, and the player needs no analysis. The
 show sends a High-Low style with each deck: `digest`, `hesitationMs`,
-`closeMargin`, `bigPot` and `talkEvery`. Haru's (`HARU_HIGH_LOW_STYLE`) has a
+`closeMargin`, `bigPot` and `talkEvery`. The bundled character's (`HIGH_LOW_STYLE`) has a
 0.1 close margin, a 300-point big pot, a 2.5 s hold and a `talkEvery` of 3.
 `talkEvery` is how often a routine card gets a line (see [Game pacing](./game-pacing.md#high-low-every-line)):
 an integer of at least 1, 3 when the style omits it, and 1 is a line on every
 card. The call count and the round fit (see
-[Rounds and the segment fit](./game-pacing.md#rounds-and-the-segment-fit)) are measured for Haru's value, so a style that talks more
+[Rounds and the segment fit](./game-pacing.md#rounds-and-the-segment-fit)) are measured for that value, so a style that talks more
 can have its last deck canceled as the segment ends. The match derives whether
 a turn is decisive from the odds and the pot, never from the player, checked in
 this order:
@@ -221,7 +227,7 @@ LLM's reason once it is capped and filtered; High-Low does not, because its
 announcement is spoken before the card turns, and a reason such as "the next
 card will beat this one" passes any word filter while predicting the outcome.
 
-Measured with the rule player in Haru's style on seeds 1 to 1,000
+Measured with the rule player in the bundled character's style on seeds 1 to 1,000
 (`high-low/player.test.ts`), at 10 calls a deck, the mean per deck:
 
 | Per deck                                    | Mean    |
@@ -270,7 +276,7 @@ covered by that.
 ## The affect map
 
 The game sends a semantic label (`happy`, `sad`, `nervous`,
-`relieved`) and `HARU_AFFECT_MAP` in `src/app/lib/character.ts` maps it to a
+`relieved`) and `AFFECT_MAP` in `src/character.ts` maps it to a
 face, and a big moment to a motion too (a win's laugh bounces, a boom droops),
 through `charivo.setAffectMap()`. The guess's face-only reflex and its
 announcement are `nervous`, and a guess that comes up safe is `relieved`. A big

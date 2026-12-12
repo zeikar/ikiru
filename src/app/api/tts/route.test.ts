@@ -3,6 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CHAT_REPLY_MAX_CHARS } from "../demo-limits";
 import { POST } from "./route";
 
+// Not the provider's defaults, so the test sees that the character's are sent.
+vi.mock("../../../character", () => ({
+  LOCAL_VOICE: "test-voice",
+  LOCAL_LANGUAGE: "test-language",
+}));
+
 const upstream = vi.fn<typeof fetch>();
 const pcm = (body: BodyInit) =>
   new Response(body, { headers: { "content-type": "audio/pcm" } });
@@ -55,9 +61,9 @@ describe("POST /api/tts", () => {
     );
     expect(sent()).toMatchObject({
       input: "Hello!",
-      voice: "serena",
+      voice: "test-voice",
       instruct: "Softly.",
-      lang_code: "english",
+      lang_code: "test-language",
     });
   });
 

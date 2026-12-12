@@ -1,6 +1,6 @@
 // Live check, off by default: sends second-person game events through the real
 // prompt path (Charivo, LLM manager, cascade brain, the /api/chat route) and
-// logs what Haru says, to be read for first-person narration; the reading is
+// logs what the character says, to be read for first-person narration; the reading is
 // the test. Every case is one paid call. Most cases assert only that a reply
 // exists. The asserted cases also check the shape of the reply, and since
 // replies vary they replay three times: the strict check must hold for every
@@ -25,7 +25,7 @@ import type { LineInput } from "../../director/types";
 import { HIGH_LOW_SEGMENT } from "./show-plan";
 import { SHOW_MAX_HISTORY_TURNS } from "../api/demo-limits";
 import { POST } from "../api/chat/route";
-import { HARU_CHARACTER } from "./character";
+import { CHARACTER } from "../../character";
 import { GAMES } from "./games";
 import { createReplyReview } from "./reply-review";
 
@@ -64,7 +64,7 @@ function setup() {
     }),
     { review: createReplyReview(async () => ({})) },
   );
-  createCharivo({ brain, tts: fakeTTS, character: HARU_CHARACTER });
+  createCharivo({ brain, tts: fakeTTS, character: CHARACTER });
   return { brain, port: createCharivoCascadePort(brain) };
 }
 
@@ -223,7 +223,7 @@ const OVER_STATE = "Your deck is over: you banked 450 points.";
 // Mirrors the Director's idle cue in a topic segment.
 const HIGH_LOW_IDLE_CUE = `Chat is quiet. Keep the current topic, "${HIGH_LOW_SEGMENT.title}", going with one short new thought.`;
 
-describe.skipIf(!live)("Haru narrates game events in the first person", () => {
+describe.skipIf(!live)("narrates game events in the first person", () => {
   for (const [name, text] of Object.entries(EVENTS)) {
     it(`event: ${name}`, async () => {
       const { port } = setup();
