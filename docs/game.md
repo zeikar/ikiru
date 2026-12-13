@@ -315,7 +315,15 @@ much has been checked:
   when a segment still played one 24-call deck, and again on 2026-12-08 (by
   recollection), after rounds were added. The second show's notes cover only her
   repeated openers.
+- **A whole High-Low show**, read from its log and recordings rather than
+  watched, on 2026-12-13 (`gpt-5.6-terra`, the local voice): three rounds, 49
+  lines, none failed, about 83,000 tokens with the game's own calls. She opened
+  the later decks as round two and round three. The last deck ended about 85 s
+  before the goodbye, and with no chat left she filled the time with four idle
+  lines about the game. 10 of the 49 lines began with "Ooh". The announcing
+  cue got the game's name but not how it is played, which the cue asks for. Asked
+  whether she was an AI, she dodged; the persona has since been told to say so,
+  and 12 of 12 replies to two such questions in the live test did.
 
-Nothing is recorded about how the rounds, the announcing cue, the round line, the
-rest note and the held floor came across live, and the waits have not been
-measured against real lines in either game.
+Nothing is recorded about how the rest note and the held floor came across, and
+the waits have not been measured against real lines in either game.
