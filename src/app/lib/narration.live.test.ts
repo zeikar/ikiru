@@ -153,8 +153,13 @@ const HIGH_LOW_NAMED = /high[\s-]?low/i;
 const START_WORD = /\b(play|playing|start|starting|begin|let['’]s|time for)\b/i;
 
 const announceStrict = (reply: string) => !CARD_NAMED.test(reply);
+const EXPLAINS_GUESS =
+  /\b(higher or lower|up or down|next (card|value|number|one))\b/i;
+const EXPLAINS_BANK = /\bbank(s|ed|ing)?\b/i;
 const announceWanted = (reply: string) =>
   HIGH_LOW_NAMED.test(reply) && START_WORD.test(reply);
+const explainsRules = (reply: string) =>
+  EXPLAINS_GUESS.test(reply) && EXPLAINS_BANK.test(reply);
 
 describe("announcement shape checks", () => {
   it("strict rejects a reply that names the face-up card", () => {
@@ -179,6 +184,13 @@ describe("announcement shape checks", () => {
     expect(announceWanted("High Low, here we go, I'll play!")).toBe(true);
     expect(announceWanted("high-low time, begin!")).toBe(true);
     expect(announceWanted("Let’s do High-Low!")).toBe(true);
+  });
+
+  it("wanted asks for the guess and the banking too", () => {
+    expect(
+      explainsRules("I guess higher or lower, then bank before I bust."),
+    ).toBe(true);
+    expect(explainsRules("High-Low time, wish me luck!")).toBe(false);
   });
 
   it("wanted rejects a reply with no game name", () => {
@@ -279,7 +291,7 @@ describe.skipIf(!live)("narrates game events in the first person", () => {
       silent: [ANNOUNCE_STATE],
       input: directorCueInput(HIGH_LOW_SEGMENT.cue),
       strict: announceStrict,
-      wanted: announceWanted,
+      wanted: (reply) => announceWanted(reply) && explainsRules(reply),
     });
   }, 180_000);
 

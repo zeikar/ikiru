@@ -4,7 +4,7 @@ import type { ScriptEntry } from "./scripted-source";
 // Spaced well past the 9 s line interval and the 10 s viewer cooldown, and, with
 // the bundled character's three topics, clear of the segment starts at 1, 4 and
 // 7 minutes, so each message gets its own turn instead of piling up behind a cue.
-// The questions go with those topics too.
+// The lines go with those topics too.
 export const FAKE_VIEWER_SCRIPT: readonly ScriptEntry[] = [
   {
     atMs: 15_000,
@@ -27,7 +27,7 @@ export const FAKE_VIEWER_SCRIPT: readonly ScriptEntry[] = [
     event: {
       kind: "chat",
       viewer: "ren",
-      text: "What do you eat when you need cheering up?",
+      text: "I only slept four hours last night.",
     },
   },
   {
@@ -35,7 +35,7 @@ export const FAKE_VIEWER_SCRIPT: readonly ScriptEntry[] = [
     event: {
       kind: "chat",
       viewer: "yui",
-      text: "Here's a little something for the stream! Do you cook it yourself?",
+      text: "Here's a little something for the stream! Do you ever sleep?",
       highlighted: true,
     },
   },
@@ -44,7 +44,7 @@ export const FAKE_VIEWER_SCRIPT: readonly ScriptEntry[] = [
     event: {
       kind: "chat",
       viewer: "kaito",
-      text: "Ramen on a rainy day is the best.",
+      text: "Naps are the best invention ever.",
     },
   },
   {
@@ -52,7 +52,7 @@ export const FAKE_VIEWER_SCRIPT: readonly ScriptEntry[] = [
     event: {
       kind: "chat",
       viewer: "mika",
-      text: "Have you been anywhere fun lately?",
+      text: "Strawberry milk is just melted ice cream, right?",
     },
   },
 ];

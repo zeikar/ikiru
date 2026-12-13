@@ -49,13 +49,13 @@ export const MINESWEEPER_SHOW_PLAN: ShowPlan = {
 
 /**
  * While the show is in this segment, the app starts decks on the live game. The
- * cue is the segment's first line and only announces the game; the deck's own
- * opening line follows it.
+ * cue is the segment's first line and only announces the game and its rules; the
+ * deck's own opening line follows it.
  */
 export const HIGH_LOW_SEGMENT: Segment = {
   kind: "topic",
   title: "Playing High-Low",
-  cue: "Time for High-Low. Tell the viewers you are about to play it, on stream, and how it goes: on each turn you call, higher or lower, what the next card will be, and you bank your points before a run busts. Only announce the game; do not mention any card, or say how it is going yet.",
+  cue: "Time for High-Low. Say you are about to play it, and explain to a newcomer what you guess each turn and why you might bank early. Under twenty-five words in all. Name no particular card, and do not say how it is going yet.",
   durationMs: 540_000,
 };
 
@@ -94,7 +94,7 @@ export const SHOW_DIRECTOR_CONFIG: DirectorConfig = {
   agentCooldownMs: 750,
 };
 
-/** "Topic 2 of 3: A recent trip" — topics are counted apart from the opening and ending. */
+/** "Topic 2 of 3: <title>" — topics are counted apart from the opening and ending. */
 export function describeSegment(plan: ShowPlan, index: number): string {
   const segment = plan.segments[index];
   if (segment.kind === "opening") return `Opening: ${segment.title}`;

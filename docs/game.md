@@ -309,8 +309,9 @@ much has been checked:
   the first person and named no cell the event did not name; this predates the
   skill setting and the current guess wording. On 2026-12-07 the High-Low cases
   passed (announcing the game, a later round, a cash-out, the end of play), except
-  that no later-round reply said there was time left for one. Neither was rerun
-  after the persona was told to vary her openers.
+  that no later-round reply said there was time left for one. On 2026-12-13 every
+  case passed again, with the persona and the announcing cue rewritten that day,
+  and all three announcements said how the game is played.
 - **High-Low in a show**, watched on 2026-12-07 with turn-taking and short lines,
   when a segment still played one 24-call deck, and again on 2026-12-08 (by
   recollection), after rounds were added. The second show's notes cover only her
@@ -320,10 +321,10 @@ much has been checked:
   lines, none failed, about 83,000 tokens with the game's own calls. She opened
   the later decks as round two and round three. The last deck ended about 85 s
   before the goodbye, and with no chat left she filled the time with four idle
-  lines about the game. 10 of the 49 lines began with "Ooh". The announcing
-  cue got the game's name but not how it is played, which the cue asks for. Asked
-  whether she was an AI, she dodged; the persona has since been told to say so,
-  and 12 of 12 replies to two such questions in the live test did.
+  lines about the game. 10 of the 49 lines began with "Ooh". She
+  announced the game without saying how it is played, and dodged when asked
+  whether she was an AI; the persona and the cue were rewritten after this show,
+  and no whole High-Low show has been run since.
 
 Nothing is recorded about how the rest note and the held floor came across, and
 the waits have not been measured against real lines in either game.
