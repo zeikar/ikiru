@@ -14,6 +14,7 @@ import {
   type Charivo,
   type ConversationBrain,
   type GazeCoordinates,
+  type LLMClient,
   type ReactionHandle,
   type RenderManager,
 } from "@charivo/core";
@@ -43,6 +44,7 @@ import {
 import { FAKE_GAME_EVENT_SCRIPT } from "../lib/fake-game-events";
 import { FAKE_VIEWER_SCRIPT } from "../lib/fake-viewers";
 import { createLineHints, type LineHints } from "../lib/line-hints";
+import { createLLMViewers, type ViewerMode } from "../lib/llm-viewers";
 import { createLineReaction, reactionForHint } from "../lib/line-reaction";
 import { createReplyReview } from "../lib/reply-review";
 import { createScriptedSource } from "../lib/scripted-source";
@@ -69,6 +71,8 @@ interface Session {
   tts: BuiltInTTSManager;
   port: CharivoCascadePort;
   hints: LineHints;
+  /** Writes the mock viewers' messages in LLM mode. */
+  viewerClient: LLMClient;
 }
 
 export interface VtuberShow {
@@ -89,9 +93,9 @@ export interface VtuberShow {
   status: CharacterStatus;
   caption: string;
   error: string | null;
-  scriptedViewers: boolean;
+  viewerMode: ViewerMode;
   scriptedGameEvents: boolean;
-  setScriptedViewers(enabled: boolean): void;
+  setViewerMode(mode: ViewerMode): void;
   setScriptedGameEvents(enabled: boolean): void;
   startShow(): Promise<void>;
   stopShow(): Promise<void>;
@@ -121,7 +125,7 @@ export function useVtuberShow({
   const [segmentStartedAt, setSegmentStartedAt] = useState<number | null>(null);
   const [plan, setPlan] = useState<ShowPlan>(DEFAULT_SHOW_PLAN);
   const [log, setLog] = useState<ShowLog>(EMPTY_SHOW_LOG);
-  const [scriptedViewers, setScriptedViewersState] = useState(true);
+  const [viewerMode, setViewerModeState] = useState<ViewerMode>("scripted");
   const [scriptedGameEvents, setScriptedGameEventsState] = useState(true);
   const [audioActive, setAudioActive] = useState(false);
   const [caption, setCaption] = useState("");
@@ -134,9 +138,9 @@ export function useVtuberShow({
   const directorRef = useRef<Director | null>(null);
   const unsubscribeRef = useRef<(() => void) | null>(null);
   const chatSourceRef = useRef<PushSource | null>(null);
-  // Read by the scripted sources as each entry comes due, so a toggle takes
+  // Read by the mock sources as each entry or turn comes due, so a change takes
   // effect mid-show without restarting it.
-  const scriptedViewersRef = useRef(true);
+  const viewerModeRef = useRef<ViewerMode>("scripted");
   const scriptedGameEventsRef = useRef(true);
 
   const setLifecycle = useCallback((next: ShowLifecycle) => {
@@ -144,9 +148,9 @@ export function useVtuberShow({
     setLifecycleState(next);
   }, []);
 
-  const setScriptedViewers = useCallback((enabled: boolean) => {
-    scriptedViewersRef.current = enabled;
-    setScriptedViewersState(enabled);
+  const setViewerMode = useCallback((mode: ViewerMode) => {
+    viewerModeRef.current = mode;
+    setViewerModeState(mode);
   }, []);
 
   const setScriptedGameEvents = useCallback((enabled: boolean) => {
@@ -325,6 +329,7 @@ export function useVtuberShow({
           tts,
           port,
           hints: lineHints,
+          viewerClient: createRemoteLLMClient({ apiEndpoint: "/api/chat" }),
         };
         setNeedsReload(false);
         setError(null);
@@ -410,6 +415,8 @@ export function useVtuberShow({
       ? GAMES[game.adopt(pick)].plan
       : DEFAULT_SHOW_PLAN;
     setPlan(showPlan);
+    // Beside the state, which a source cannot read as it changes.
+    let showLog = EMPTY_SHOW_LOG;
     const director = createDirector({
       port: session.port,
       plan: showPlan,
@@ -418,8 +425,23 @@ export function useVtuberShow({
         chatSource,
         createScriptedSource(
           FAKE_VIEWER_SCRIPT,
-          () => scriptedViewersRef.current,
+          () => viewerModeRef.current === "scripted",
         ),
+        createLLMViewers({
+          client: session.viewerClient,
+          // Not once the goodbye is up: the Director refuses chat from then on.
+          isEnabled: () => {
+            const index = director.getSnapshot().segmentIndex;
+            return (
+              viewerModeRef.current === "llm" &&
+              (index === null || showPlan.segments[index].kind !== "ending")
+            );
+          },
+          log: () => showLog,
+          onError: (viewerError) => {
+            console.error("[viewers] message failed:", viewerError);
+          },
+        }),
         // The offline fallback: paused while the live game is connected, and
         // never run under a game plan, whose segment it would contradict.
         createScriptedSource(
@@ -448,7 +470,8 @@ export function useVtuberShow({
       setSnapshot(next);
       setSegmentStartedAt((current) => latestSegmentStart(entries, current));
       if (entries.length > 0) {
-        setLog((current) => appendToShowLog(current, entries));
+        showLog = appendToShowLog(showLog, entries);
+        setLog(showLog);
       }
       checkUsable(session);
       if (
@@ -516,9 +539,9 @@ export function useVtuberShow({
     status,
     caption,
     error,
-    scriptedViewers,
+    viewerMode,
     scriptedGameEvents,
-    setScriptedViewers,
+    setViewerMode,
     setScriptedGameEvents,
     startShow,
     stopShow,

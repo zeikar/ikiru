@@ -284,3 +284,10 @@ shows on the slow model, no deck was canceled by the segment's end, but the
 closest ended 6.8 s before it, so live a last deck can still be canceled now and
 then. Each show finished two to four decks, and the dead time after the last one
 stayed under the fit plus the 17 s next-task wait.
+
+Those shows had the six scripted viewers. The [LLM
+viewers](./chat-and-voice.md#the-mock-viewers) chat about four times as much, and no card
+turns while she answers, so decks run longer. In 40 simulated shows each
+(2026-12-13, the rule player, a throwaway run), the deck median went from 96 to
+141 s on short lines and from 119 to 232 s on the slow model, where 6 of 40 shows
+had their last deck cut off by the segment's end. The fit was left as it is.

@@ -14,6 +14,7 @@ import type { GameUrgency } from "../../game/protocol";
 import type { GameActivity, GameLink } from "../hooks/useGameLink";
 import type { GameClientStatus } from "../lib/game-client";
 import { GAME_IDS, GAMES, type GameLock } from "../lib/games";
+import type { ViewerMode } from "../lib/llm-viewers";
 import { describeDecision, eventsByLine, type ShowLog } from "../lib/show-log";
 import { describeSegment } from "../lib/show-plan";
 import { FOCUS_RING } from "./focus-ring";
@@ -29,6 +30,12 @@ const TONES = {
 } as const;
 
 type Tone = keyof typeof TONES;
+
+const VIEWER_MODES: readonly { value: ViewerMode; label: string }[] = [
+  { value: "scripted", label: "Scripted" },
+  { value: "llm", label: "LLM (uses your key)" },
+  { value: "off", label: "Off" },
+];
 
 const STATUS_STYLES: Record<DirectorStatus, { label: string; tone: Tone }> = {
   ready: { label: "Ready", tone: "neutral" },
@@ -458,9 +465,9 @@ type DirectorPanelProps = {
   snapshot: DirectorSnapshot | null;
   log: ShowLog;
   plan: ShowPlan;
-  scriptedViewers: boolean;
+  viewerMode: ViewerMode;
   scriptedGameEvents: boolean;
-  onScriptedViewersChange(enabled: boolean): void;
+  onViewerModeChange(mode: ViewerMode): void;
   onScriptedGameEventsChange(enabled: boolean): void;
   game: GameLink;
   /** Why the Game select is locked; null when it is not. */
@@ -473,9 +480,9 @@ export function DirectorPanel({
   snapshot,
   log,
   plan,
-  scriptedViewers,
+  viewerMode,
   scriptedGameEvents,
-  onScriptedViewersChange,
+  onViewerModeChange,
   onScriptedGameEventsChange,
   game,
   gameLock,
@@ -611,11 +618,25 @@ export function DirectorPanel({
         <GameSection game={game} gameLock={gameLock} autoplay={autoplay} />
 
         <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-3">
-          <Toggle
-            label="Scripted viewers"
-            checked={scriptedViewers}
-            onChange={onScriptedViewersChange}
-          />
+          <label className="flex items-center gap-2.5 text-sm text-slate-200">
+            Mock viewers
+            <select
+              value={viewerMode}
+              onChange={(event) => {
+                const next = VIEWER_MODES.find(
+                  (mode) => mode.value === event.target.value,
+                );
+                if (next) onViewerModeChange(next.value);
+              }}
+              className={`cursor-pointer rounded-full bg-slate-800 px-2.5 py-1 text-xs text-slate-100 ring-1 ring-white/10 ${DARK_FOCUS_RING}`}
+            >
+              {VIEWER_MODES.map(({ value, label }) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <Toggle
               label="Scripted game events"

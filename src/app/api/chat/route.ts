@@ -46,7 +46,7 @@ function createProvider() {
 // Since this module was loaded, so a dev-server reload of it starts over.
 let totalTokens = 0;
 
-/** The talker and the avatar classifier both come through here. */
+/** The talker, the avatar classifier and the LLM viewers come through here. */
 function logUsage(usage: LLMUsage): void {
   const { model, inputTokens, outputTokens, cachedInputTokens } = usage;
   const tokens = inputTokens + outputTokens;

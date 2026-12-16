@@ -13,8 +13,9 @@ OpenAI provider always sends one, so the route passes `reasoningEffort:
 "none"`. The route also sets `OPENAI_LOG=off` before it builds the OpenAI
 client, so the SDK cannot print a provider error body. The browser reaches it
 through the remote LLM client (the hook passes `apiEndpoint: "/api/chat"`). It
-serves two callers: the talker, and the avatar classifier that picks an
-expression and motion for each line. Neither sends tools. Its
+serves three callers: the talker, the avatar classifier that picks an
+expression and motion for each line, and the [LLM viewers](#the-mock-viewers)
+when they are on. None sends tools. Its
 limits are about the shape of a request, not its rate:
 
 - a request carries at most 57 messages. The app pins `maxHistoryTurns` to 20
@@ -77,6 +78,28 @@ and the line fails, so the next one can start.
 Gemini TTS was tried first: the key's free tier allowed 10 requests per day
 (2026-11-22), and a ten-minute show needs dozens of lines.
 
+## The mock viewers
+
+**Mock viewers** in the Director panel picks who writes the chat, and can change
+mid-show:
+
+- **Scripted** (the default): six fixed lines in `src/app/lib/fake-viewers.ts`
+- **LLM**: eight viewers in `src/app/lib/llm-viewers.ts`, each with their own
+  manner, from a fan and a newcomer to a mild troll and one who writes Korean.
+  Each message is one request, written from the last 16 chat messages and spoken
+  lines, so they react to what she said; they never see a cue. The first comes 12 s
+  into the show, then one 12 to 30 s after the last was answered, everyone once a
+  round, until the goodbye. One viewer's are
+  super chats. A request that fails or passes 10 s skips that turn. Switching
+  away drops the message being written, but not its request
+- **Off**: the text box only
+
+A ten-minute talk show with the LLM viewers on (2026-12-13, `gpt-5.6-terra`, read
+from its log) had 26 viewer messages, all answered, and 45 replies of hers: 41 lines
+spoken, 4 cut short by super chats, none failed. It took 116 requests, at most 15 in any 60 s, and about
+96,000 tokens. Chat and she fed each other's jokes: blankets, from the first topic,
+came up in 18 of her 45 replies, through to the goodbye.
+
 ## Pacing and quotas
 
 The Director's pacing, set in `src/app/lib/show-plan.ts`:
@@ -92,7 +115,8 @@ The Director's pacing, set in `src/app/lib/show-plan.ts`:
 These shape the show. They are **not request limits**. A line makes two browser
 requests to `/api/chat`: one from the talker and one from the avatar classifier
 (a line about a game event skips the classifier and makes one).
-Both count against the same key, and so do the game's LLM choices on OpenAI (at most 8 per board or deck, 60 per process). On Gemini the model's stated quota on the demo
+LLM viewers add one per message, two to five a minute, which can take
+a show on Gemini past the quota below and fail her lines too. All of these count against the same key, and so do the game's LLM choices on OpenAI (at most 8 per board or deck, 60 per process). On Gemini the model's stated quota on the demo
 key is 15 requests per minute; the most browser requests to `/api/chat` seen in any 60 s
 window was 12, on 2026-11-23, with an earlier build's pacing. That is observed browser traffic, not proof that the limit holds: retries on the
 provider side are invisible to the browser. The OpenAI path's rate limits have

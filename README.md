@@ -13,7 +13,8 @@ conversation, and [Iki](https://github.com/zeikar/iki) draws her. This app adds
 the part they leave out: **deciding when to speak**.
 
 It is growing into a live YouTube channel. For now it runs only on your machine,
-and the viewers are a mock: a text box plus a few scripted ones.
+and the viewers are a mock: a text box plus a few scripted ones, or an LLM
+writing the chat (**Mock viewers** in the Director panel).
 
 ## Run it
 
@@ -102,9 +103,9 @@ to run the show as someone else:
 
 The show's format is separate, in `src/app/lib/show-plan.ts`: how long each part
 runs, the game segments and the goodbye. Its cues, and what the game tells the
-character, are in English. The mock viewers' lines, in
+character, are in English. The scripted viewers' lines, in
 `src/app/lib/fake-viewers.ts`, go with Ikumi's topics, so change them if you change
-those.
+those; the LLM viewers follow what she says.
 
 ## Keep it local
 

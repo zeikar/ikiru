@@ -253,9 +253,9 @@ the timeouts, and nothing more.
 
 The player's token usage is logged and summed into either artifact's
 `playerTokens`; one live Minesweeper call on 2026-12-02 measured 297 tokens (272
-prompt and 25 completion) in about 2.8 s. The talker and the classifier share
-the chat route, which logs each request's tokens and a running total for both
-together. The total restarts with the server, and with a dev reload of the
+prompt and 25 completion) in about 2.8 s. The talker, the classifier and the
+LLM viewers share the chat route, which logs each request's tokens and a running
+total for all of them together. The total restarts with the server, and with a dev reload of the
 route. A request that times out or gets no answer is not counted even if it is
 billed, so the provider's dashboard stays the authority. The daily allowance on
 the key is unconfirmed.

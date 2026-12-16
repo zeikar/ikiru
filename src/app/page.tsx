@@ -103,9 +103,9 @@ export default function Home() {
             snapshot={show.snapshot}
             log={show.log}
             plan={show.plan}
-            scriptedViewers={show.scriptedViewers}
+            viewerMode={show.viewerMode}
             scriptedGameEvents={show.scriptedGameEvents}
-            onScriptedViewersChange={show.setScriptedViewers}
+            onViewerModeChange={show.setViewerMode}
             onScriptedGameEventsChange={show.setScriptedGameEvents}
             game={game}
             gameLock={gameLock}

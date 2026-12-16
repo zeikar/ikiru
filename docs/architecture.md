@@ -31,9 +31,10 @@ Both are defined in `src/director/types.ts`:
 
 ## The four inputs
 
-Two are passed in as `sources`, typed so they
+Two kinds are passed in as `sources`, typed so they
 can emit only `chat` and `agent` events: the chat box (`createPushSource()`) and
-the scripted viewers emit chat, and the scripted game events and the live game
+the mock viewers, scripted or LLM-written
+(see [Chat and voice](./chat-and-voice.md#the-mock-viewers)), emit chat, and the scripted game events and the live game
 source (`createCharivoGameSource`, see [The game](./game.md)) emit
 agent events. Two are created
 by the Director itself and emit internal events: the idle timer (`idle`, 8 s after
