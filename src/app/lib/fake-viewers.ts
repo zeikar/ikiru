@@ -1,10 +1,10 @@
 import { CHARACTER } from "../../character";
 import type { ScriptEntry } from "./scripted-source";
 
-// Spaced well past the 9 s line interval and the 10 s viewer cooldown, and, with
-// the bundled character's three topics, clear of the segment starts at 1, 4 and
-// 7 minutes, so each message gets its own turn instead of piling up behind a cue.
-// The lines go with those topics too.
+// Spaced well past the 9 s line interval and the 10 s viewer cooldown, so each
+// message gets its own turn. The lines go with the bundled character's topics, whose
+// segments start at 1:00, 3:15, 5:30 and 7:45; the one at 3:20 waits out the cue
+// before it. The High-Low simulations pin figures that depend on these times.
 export const FAKE_VIEWER_SCRIPT: readonly ScriptEntry[] = [
   {
     atMs: 15_000,
@@ -44,7 +44,7 @@ export const FAKE_VIEWER_SCRIPT: readonly ScriptEntry[] = [
     event: {
       kind: "chat",
       viewer: "kaito",
-      text: "Naps are the best invention ever.",
+      text: "Strawberry milk is just melted ice cream, right?",
     },
   },
   {
@@ -52,7 +52,7 @@ export const FAKE_VIEWER_SCRIPT: readonly ScriptEntry[] = [
     event: {
       kind: "chat",
       viewer: "mika",
-      text: "Strawberry milk is just melted ice cream, right?",
+      text: "Chocolate milk is better, sorry.",
     },
   },
 ];

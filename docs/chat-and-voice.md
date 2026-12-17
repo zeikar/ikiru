@@ -98,7 +98,10 @@ A ten-minute talk show with the LLM viewers on (2026-12-13, `gpt-5.6-terra`, rea
 from its log) had 26 viewer messages, all answered, and 45 replies of hers: 41 lines
 spoken, 4 cut short by super chats, none failed. It took 116 requests, at most 15 in any 60 s, and about
 96,000 tokens. Chat and she fed each other's jokes: blankets, from the first topic,
-came up in 18 of her 45 replies, through to the goodbye.
+came up in 18 of her 45 replies, through to the goodbye. The persona has since been
+told to let a running joke go after two or three lines and at a new subject; in one scripted
+run of the talk segments on 2026-12-17 (not a whole show) she dropped the blankets at
+the next topic and answered a viewer who brought them back in one line.
 
 ## Pacing and quotas
 

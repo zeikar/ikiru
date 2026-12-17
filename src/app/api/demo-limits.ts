@@ -69,7 +69,7 @@ export const CHAT_MAX_TOOLS = 24;
  * A window that alternates inputs and replies holds fewer replies, so it fits too.
  *
  * The 400 is not a bound on every input as projected. It covers the app's own
- * cues and scripted events with their markers (under 200 characters) and a
+ * cues and scripted events with their markers (under 400 characters) and a
  * plain typed chat (a 40-character name and 280 characters of text). A chat
  * stuffed with `<event`, which the projection escapes, reaches about 480, and
  * an agent event made of quotes about 1 750. The scripted events stay far
