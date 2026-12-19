@@ -103,6 +103,15 @@ told to let a running joke go after two or three lines and at a new subject; in 
 run of the talk segments on 2026-12-17 (not a whole show) she dropped the blankets at
 the next topic and answered a viewer who brought them back in one line.
 
+A second show on 2026-12-19, after that change, had 27 viewer messages and 44
+replies of hers, none failed, in 116 requests, at most 14 in any 60 s, and about
+101,000 tokens. Blankets came up once. The chat started new running jokes (a sleep "patch", peer review, a fridge) and
+kept each going for a few minutes; she brought one back herself once, peer review as
+her proof in "Signs of life". In "One
+thing to keep" all four of her own lines were plain, and none said goodbye early.
+Eight avatar classifications failed, seven of them past the 2.5 s limit; those
+lines went out in her own style with no new face.
+
 ## Pacing and quotas
 
 The Director's pacing, set in `src/app/lib/show-plan.ts`:
